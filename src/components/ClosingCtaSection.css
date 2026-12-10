@@ -1,0 +1,106 @@
+.closing-cta {
+  background-color: var(--color-black);
+  background-image:
+    radial-gradient(circle at 82% 48%, rgba(255, 106, 0, 0.16), transparent 45%);
+  color: var(--text-on-dark);
+  padding-block: var(--section-py);
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-cta__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.closing-cta__title {
+  margin-top: 1rem;
+  font-size: var(--text-4xl);
+  color: var(--color-white);
+  line-height: 1.04;
+}
+
+.closing-cta__desc {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  color: var(--text-on-dark-muted);
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.closing-cta__actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.closing-cta__quick-build {
+  margin-top: 1.35rem;
+}
+
+.closing-cta__strip {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-on-dark);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--text-on-dark-muted);
+}
+
+.closing-cta__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-pale-peach);
+  margin-bottom: 0.3rem;
+}
+
+.closing-cta__link {
+  display: inline-block;
+  color: var(--color-white);
+  transition: color var(--transition-fast);
+  word-break: break-word;
+}
+
+.closing-cta__link:hover {
+  color: var(--color-soft-orange);
+}
+
+@media (max-width: 900px) {
+  .closing-cta__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .closing-cta__strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .closing-cta__title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  .closing-cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closing-cta__actions .btn {
+    width: 100%;
+  }
+
+  .closing-cta__link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

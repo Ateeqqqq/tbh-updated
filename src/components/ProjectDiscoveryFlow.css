@@ -1,0 +1,387 @@
+.discovery-flow {
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--color-primary-orange);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-warm-ivory);
+  padding: clamp(1.35rem, 3.5vw, 2.5rem);
+  box-shadow: var(--shadow-card);
+}
+
+/* Top Progress & Controls */
+.discovery-flow__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.discovery-flow__step-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-deep-orange);
+}
+
+.discovery-flow__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.discovery-flow__ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.discovery-flow__ghost-btn:hover {
+  border-color: var(--color-black);
+  color: var(--color-black);
+}
+
+.discovery-progress {
+  margin-top: 0.9rem;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-light-grey);
+  overflow: hidden;
+}
+
+.discovery-progress__bar {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-orange),
+    var(--color-soft-orange)
+  );
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Selected Answer Pills */
+.discovery-pills {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.discovery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-black);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.discovery-pill:hover {
+  border-color: var(--color-primary-orange);
+  background-color: var(--color-pale-peach);
+}
+
+.discovery-pill__k {
+  color: var(--color-deep-orange);
+  text-transform: uppercase;
+}
+
+/* Animated Step Stage */
+.discovery-stage {
+  margin-top: 1.5rem;
+  animation: discoveryStepIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes discoveryStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.discovery-stage__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-black);
+}
+
+.discovery-stage__sub {
+  margin-top: 0.55rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Option Cards Grid */
+.discovery-options-grid {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.discovery-option-card {
+  text-align: left;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.discovery-option-card:hover {
+  border-color: var(--color-primary-orange);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.discovery-option-card--selected {
+  border-color: var(--color-primary-orange);
+  background-color: #fff5ee;
+  box-shadow: 0 0 0 1px var(--color-primary-orange);
+}
+
+.discovery-option-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.discovery-option-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-deep-orange);
+}
+
+.discovery-option-card__arrow {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.discovery-option-card:hover .discovery-option-card__arrow {
+  color: var(--color-primary-orange);
+}
+
+.discovery-option-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.discovery-option-card__sub {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Multi-select Add-on Chips */
+.discovery-addons {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.discovery-addon-chip {
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-black);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.discovery-addon-chip:hover {
+  border-color: var(--color-primary-orange);
+}
+
+.discovery-addon-chip--active {
+  background-color: var(--color-black);
+  border-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.discovery-stage__continue {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Step 5 Summary & Quick Reach-Out */
+.discovery-summary-box {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+.discovery-summary-item__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.discovery-summary-item__val {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.discovery-finish-inputs {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.discovery-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.discovery-input-group--full {
+  grid-column: 1 / -1;
+}
+
+.discovery-input-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.discovery-input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.discovery-input:focus {
+  outline: none;
+  border-color: var(--color-primary-orange);
+}
+
+.discovery-error {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-xs);
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.discovery-finish-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.discovery-finish-actions .btn {
+  flex: 1 1 215px;
+}
+
+.discovery-sent-banner {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-pale-peach);
+  border: 1px solid rgba(204, 82, 0, 0.28);
+  font-size: var(--text-sm);
+  color: var(--color-black);
+}
+
+@media (max-width: 767px) {
+  .discovery-options-grid,
+  .discovery-summary-box,
+  .discovery-finish-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .discovery-flow__ghost-btn,
+  .discovery-pill {
+    min-height: 44px;
+  }
+
+  .discovery-option-card {
+    min-height: 64px;
+  }
+
+  .discovery-input {
+    min-height: 46px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-stage {
+    animation: none;
+  }
+}

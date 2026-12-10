@@ -1,0 +1,256 @@
+.hero-sphere {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 42%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: min(440px, 100%);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  perspective: 900px;
+  user-select: none;
+}
+
+.hero-sphere--cta {
+  max-width: 340px;
+}
+
+.hero-sphere__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft Ambient Aura */
+.hero-sphere__aura {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(255, 138, 61, 0.42),
+    rgba(255, 106, 0, 0.16) 52%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  animation: sphereBreathe 6.5s ease-in-out infinite;
+}
+
+.hero-sphere--cta .hero-sphere__aura {
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(255, 138, 61, 0.5),
+    rgba(255, 106, 0, 0.22) 55%,
+    transparent 76%
+  );
+}
+
+/* Orbital CSS Rings */
+.hero-sphere__ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-sphere__ring--outer {
+  inset: 4%;
+  border: 1px dashed rgba(17, 17, 17, 0.22);
+  animation: orbitSpin 36s linear infinite;
+}
+
+.hero-sphere--cta .hero-sphere__ring--outer {
+  border-color: rgba(255, 212, 193, 0.28);
+}
+
+.hero-sphere__ring--tilted {
+  inset: 9%;
+  border: 1px solid rgba(255, 106, 0, 0.42);
+  transform: rotateX(68deg) rotateY(-18deg);
+  animation: orbitTiltSpin 18s linear infinite;
+}
+
+.hero-sphere__ring--inner {
+  inset: 15%;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  animation: orbitSpinReverse 26s linear infinite;
+}
+
+.hero-sphere--cta .hero-sphere__ring--inner {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Orbiting Signal Dot */
+.hero-sphere__satellite {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background-color: var(--color-primary-orange);
+  box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.2);
+}
+
+.hero-sphere__satellite--blue {
+  top: auto;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background-color: var(--color-blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* Core 3D SVG Sphere */
+.hero-sphere__svg {
+  width: 72%;
+  height: 72%;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 24px 36px rgba(204, 82, 0, 0.24));
+  animation: sphereFloat 7s ease-in-out infinite;
+}
+
+.hero-sphere__meridians {
+  transform-origin: center;
+  animation: meridianPulse 12s ease-in-out infinite alternate;
+}
+
+/* Floating Editorial Pill Badges */
+.hero-sphere__badge {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+}
+
+.hero-sphere--cta .hero-sphere__badge {
+  background-color: var(--color-charcoal);
+  color: var(--color-pale-peach);
+  border-color: var(--border-on-dark);
+}
+
+.hero-sphere__badge--top {
+  top: 10%;
+  right: 4%;
+}
+
+.hero-sphere__badge--bottom {
+  bottom: 12%;
+  left: 2%;
+}
+
+.hero-sphere__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary-orange);
+}
+
+@keyframes sphereFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes sphereBreathe {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbitTiltSpin {
+  from {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes meridianPulse {
+  0% {
+    transform: rotate(-4deg) scale(0.99);
+  }
+  100% {
+    transform: rotate(6deg) scale(1.01);
+  }
+}
+
+@media (max-width: 440px) {
+  .hero-sphere__badge {
+    font-size: 0.6rem;
+    padding: 0.28rem 0.55rem;
+  }
+
+  .hero-sphere__badge--top {
+    top: 6%;
+    right: 2%;
+  }
+
+  .hero-sphere__badge--bottom {
+    bottom: 8%;
+    left: 2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sphere__aura,
+  .hero-sphere__ring--outer,
+  .hero-sphere__ring--tilted,
+  .hero-sphere__ring--inner,
+  .hero-sphere__svg,
+  .hero-sphere__meridians {
+    animation: none;
+  }
+}

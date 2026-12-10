@@ -1,0 +1,416 @@
+.coverflow-section {
+  background-color: var(--color-warm-ivory);
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 106, 0, 0.14), transparent 55%),
+    linear-gradient(to right, rgba(17, 17, 17, 0.025) 1px, transparent 1px);
+  background-size: auto, 80px 80px;
+  padding-block: var(--section-py);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.coverflow-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.coverflow-header__title {
+  margin-top: 0.85rem;
+  font-size: var(--text-3xl);
+  max-width: 20ch;
+  color: var(--color-black);
+}
+
+.coverflow-header__desc {
+  max-width: 44ch;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.coverflow-filters {
+  margin-top: 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.coverflow-filter-btn {
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--glass-light);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.coverflow-filter-btn:hover {
+  border-color: var(--color-primary-orange);
+  color: var(--color-black);
+  transform: translateY(-1px);
+}
+
+.coverflow-filter-btn--active {
+  background-color: var(--color-primary-orange);
+  border-color: var(--color-deep-orange);
+  color: var(--color-black);
+  font-weight: 700;
+  box-shadow: 0 10px 24px -10px rgba(255, 106, 0, 0.5);
+}
+
+/* 3D Coverflow Stage */
+.coverflow-stage-wrap {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  position: relative;
+}
+
+.coverflow-stage {
+  --deck-offset: 230px;
+  position: relative;
+  height: 440px;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.coverflow-card {
+  position: absolute;
+  width: min(460px, 84vw);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  box-shadow: 0 22px 46px -20px rgba(17, 17, 17, 0.25);
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+  cursor: pointer;
+}
+
+.coverflow-card--active {
+  cursor: default;
+  border-color: var(--color-primary-orange);
+  box-shadow:
+    0 28px 60px -18px rgba(17, 17, 17, 0.32),
+    0 0 0 2px rgba(255, 106, 0, 0.35);
+}
+
+.coverflow-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-off-white);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.coverflow-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.coverflow-card__fallback {
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 106, 0, 0.22), transparent 55%),
+    linear-gradient(145deg, var(--color-warm-ivory), var(--color-off-white));
+}
+
+.coverflow-card__fallback-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--color-primary-orange);
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.coverflow-card__fallback-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.coverflow-card__badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(17, 17, 17, 0.86);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.coverflow-card__cat-pill {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-hairline);
+  color: var(--color-black);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.coverflow-card__body {
+  padding: 1.15rem 1.35rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.coverflow-card__info {
+  min-width: 0;
+}
+
+.coverflow-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--color-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coverflow-card__domain {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.coverflow-card__visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-orange);
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.coverflow-card__visit:hover {
+  background-color: var(--color-soft-orange);
+  transform: translateY(-1px);
+}
+
+/* Carousel Controls & Dots */
+.coverflow-controls {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.coverflow-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.coverflow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.coverflow-arrow:hover {
+  background-color: var(--color-primary-orange);
+  border-color: var(--color-deep-orange);
+  color: var(--color-black);
+  transform: translateY(-1px);
+}
+
+.coverflow-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  padding-inline: 0.35rem;
+}
+
+.coverflow-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.coverflow-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: rgba(17, 17, 17, 0.22);
+  transition:
+    width 240ms ease,
+    background-color 240ms ease;
+}
+
+.coverflow-dot--active {
+  width: 28px;
+  background-color: var(--color-primary-orange);
+}
+
+/* Compact Project Pill Rail Below Deck (Full 18-item quick jump) */
+.coverflow-rail {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.coverflow-rail__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--glass-light);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.coverflow-rail__btn:hover {
+  border-color: var(--color-primary-orange);
+  color: var(--color-black);
+}
+
+.coverflow-rail__btn--active {
+  background-color: var(--color-black);
+  border-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.coverflow-preview-cta {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .coverflow-stage {
+    --deck-offset: 165px;
+    height: 410px;
+  }
+}
+
+@media (max-width: 767px) {
+  .coverflow-header__title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    line-height: 1.12;
+  }
+
+  .coverflow-stage {
+    --deck-offset: 56px;
+    height: 360px;
+  }
+
+  .coverflow-card {
+    width: min(325px, 86vw);
+  }
+
+  .coverflow-card__body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .coverflow-card__title {
+    white-space: normal;
+    font-size: 1.05rem;
+  }
+
+  .coverflow-card__visit {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .coverflow-dot {
+    min-width: 12px;
+    min-height: 12px;
+  }
+
+  .coverflow-rail__btn {
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .coverflow-preview-cta .btn {
+    width: 100%;
+  }
+}
