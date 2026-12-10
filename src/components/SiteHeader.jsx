@@ -65,13 +65,13 @@ export function SiteHeader() {
   }, []);
 
   const ctaBtnClass =
-    config.cta.variant === 'dark' ? 'btn--dark' : 'btn--primary';
+    config.cta.variant === 'dark' ? 'btn--outline-dark' : 'btn--primary';
 
   return (
     <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
-      <div className="container site-header__inner">
+      <div className="site-header__inner">
         <div className="site-header__brand-group">
-          <BrandLogo variant="transparent" size="lg" surface="light" to="/" />
+          <BrandLogo variant="transparent" size="lg" surface="dark" to="/" />
         </div>
 
         <nav className="site-nav" aria-label="Page Navigation">
@@ -94,7 +94,7 @@ export function SiteHeader() {
 
         <div className="site-header__actions">
           <div className="site-header__socials">
-            <SocialLinks surface="light" />
+            <SocialLinks surface="dark" />
           </div>
 
           {config.cta.href ? (
@@ -194,7 +194,7 @@ export function SiteHeader() {
         )}
 
         <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'center' }}>
-          <SocialLinks surface="light" />
+          <SocialLinks surface="dark" />
         </div>
       </div>
     </header>

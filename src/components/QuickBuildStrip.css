@@ -1,4 +1,6 @@
 .quick-build {
+  width: fit-content;
+  max-width: 100%;
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-light-border);
   background: rgba(255, 255, 255, 0.78);
@@ -93,7 +95,7 @@
 }
 
 .quick-build__chip:hover {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   border-color: var(--color-deep-orange);
   color: var(--color-black);
   font-weight: 700;
@@ -107,7 +109,7 @@
 }
 
 .quick-build--dark .quick-build__chip:hover {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   border-color: var(--color-primary-orange);
   color: var(--color-black);
   font-weight: 700;
@@ -121,7 +123,8 @@
 }
 
 .quick-build__input {
-  flex: 1 1 200px;
+  flex: 0 1 250px;
+  max-width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.9rem;
   border-radius: var(--radius-pill);

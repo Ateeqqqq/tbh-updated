@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { TECH_STACK_ITEMS, TECH_STACK_TABS } from '../data/agencyData';
 import './TechStackSection.css';
 
+function TechToolGlyph({ code }) {
+  return (
+    <span className="tech-square__icon-box" aria-hidden="true">
+      <span className="tech-square__code">{code}</span>
+    </span>
+  );
+}
+
 export function TechStackSection() {
   const [activeTab, setActiveTab] = useState(TECH_STACK_TABS[0].id);
   const items = TECH_STACK_ITEMS[activeTab] || [];
@@ -16,14 +24,14 @@ export function TechStackSection() {
           <div>
             <span className="eyebrow-tag">Engineering &amp; Platforms</span>
             <h2 className="tech-stack__title">
-              Our technical stack{' '}
+              Technical stack{' '}
               <span className="serif-accent">in production.</span>
             </h2>
           </div>
 
           <p className="tech-stack__sub">
-            Switch disciplines below to see the core mobile, web, programming,
-            and backend technologies powering our client builds.
+            Switch categories to explore the mobile, web, programming, and
+            backend technologies behind our client launches.
           </p>
         </div>
 
@@ -51,17 +59,31 @@ export function TechStackSection() {
           })}
         </div>
 
-        <div className="tech-stack__grid" key={activeTab}>
+        <div
+          className={`tech-stack__grid ${
+            items.length === 3 ? 'tech-stack__grid--three' : ''
+          }`}
+          key={activeTab}
+        >
           {items.map((tool) => (
-            <article key={tool.name} className="tech-card">
-              <div className="tech-card__top">
-                <span className="tech-card__badge" aria-hidden="true">
-                  {tool.code}
-                </span>
-                <span className="tech-card__role">{tool.role}</span>
+            <article key={tool.name} className="tech-square">
+              <TechToolGlyph code={tool.code} />
+
+              <h3 className="tech-square__title">{tool.name}</h3>
+
+              <div
+                className="tech-square__dots"
+                aria-label={`Stack focus level ${tool.dots} of 5`}
+              >
+                {[1, 2, 3, 4, 5].map((dot) => (
+                  <span
+                    key={dot}
+                    className={`tech-square__dot ${
+                      dot <= tool.dots ? 'tech-square__dot--active' : ''
+                    }`}
+                  />
+                ))}
               </div>
-              <h3 className="tech-card__name">{tool.name}</h3>
-              <p className="tech-card__detail">{tool.detail}</p>
             </article>
           ))}
         </div>

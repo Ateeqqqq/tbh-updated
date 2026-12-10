@@ -1,10 +1,19 @@
+import { useState } from 'react';
 import { PLACEHOLDER_TESTIMONIALS } from '../data/agencyData';
 import './TestimonialsSection.css';
 
 export function TestimonialsSection() {
+  const [touchPaused, setTouchPaused] = useState(false);
+
   const hasPlaceholder = PLACEHOLDER_TESTIMONIALS.some(
     (item) => item.isPlaceholder
   );
+
+  // Duplicate list for seamless infinite horizontal marquee
+  const marqueeCards = [
+    ...PLACEHOLDER_TESTIMONIALS,
+    ...PLACEHOLDER_TESTIMONIALS,
+  ];
 
   return (
     <section
@@ -20,22 +29,46 @@ export function TestimonialsSection() {
               <span className="serif-accent">clarity &amp; speed.</span>
             </h2>
           </div>
-          <p className="testimonials-section__sub">
-            Sample editorial client feedback structured around our real work
-            tracks—ready to swap with verified quotes at launch.
-          </p>
-        </div>
 
-        <div className="testimonials-section__grid">
-          {PLACEHOLDER_TESTIMONIALS.map((item) => (
+          <div className="testimonials-section__right">
+            <p className="testimonials-section__sub">
+              Sample editorial client feedback structured around our real work
+              tracks—hover or tap to pause and read.
+            </p>
+            <button
+              type="button"
+              className="testimonials-pause-btn"
+              onClick={() => setTouchPaused((prev) => !prev)}
+              aria-pressed={touchPaused}
+            >
+              {touchPaused ? '▶ Resume Scroll' : '❚❚ Pause Scroll'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className={`testimonials-marquee ${
+          touchPaused ? 'testimonials-marquee--paused' : ''
+        }`}
+        onTouchStart={() => setTouchPaused(true)}
+        onTouchEnd={() => setTouchPaused(false)}
+      >
+        <div className="testimonials-track">
+          {marqueeCards.map((item, idx) => (
             <blockquote
-              key={item.id}
+              key={`${item.id}-${idx}`}
               className="testimonial-card"
               data-placeholder={item.isPlaceholder ? 'true' : 'false'}
+              tabIndex={0}
+              aria-hidden={idx >= PLACEHOLDER_TESTIMONIALS.length}
             >
               <div className="testimonial-card__top">
                 <span className="testimonial-card__project">
                   {item.projectRef}
+                </span>
+                <span className="testimonial-card__quote-mark" aria-hidden="true">
+                  “”
                 </span>
               </div>
               <p className="testimonial-card__quote">“{item.quote}”</p>
@@ -46,14 +79,16 @@ export function TestimonialsSection() {
             </blockquote>
           ))}
         </div>
+      </div>
 
-        {hasPlaceholder && (
+      {hasPlaceholder && (
+        <div className="container">
           <p className="testimonials-section__footnote">
             * SAMPLE TESTIMONIAL COPY (MARKED{' '}
             <code>isPlaceholder: true</code> IN <code>agencyData.js</code>)
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

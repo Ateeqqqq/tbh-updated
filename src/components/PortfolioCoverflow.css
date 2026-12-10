@@ -63,7 +63,7 @@
 }
 
 .coverflow-filter-btn--active {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   border-color: var(--color-deep-orange);
   color: var(--color-black);
   font-weight: 700;
@@ -152,7 +152,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   color: var(--color-black);
   font-family: var(--font-heading);
   font-weight: 800;
@@ -228,7 +228,7 @@
   min-height: 40px;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   color: var(--color-black);
   font-family: var(--font-heading);
   font-size: 0.8rem;
@@ -236,12 +236,12 @@
   white-space: nowrap;
   flex-shrink: 0;
   transition:
-    background-color var(--transition-fast),
+    background var(--transition-fast),
     transform var(--transition-fast);
 }
 
 .coverflow-card__visit:hover {
-  background-color: var(--color-soft-orange);
+  background: var(--grad-orange-hover);
   transform: translateY(-1px);
 }
 
@@ -281,7 +281,7 @@
 }
 
 .coverflow-arrow:hover {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   border-color: var(--color-deep-orange);
   color: var(--color-black);
   transform: translateY(-1px);
@@ -298,7 +298,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-end;
+  gap: 0.38rem;
+  max-width: 100%;
 }
 
 .coverflow-dot {
@@ -315,7 +317,7 @@
 
 .coverflow-dot--active {
   width: 28px;
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
 }
 
 /* Compact Project Pill Rail Below Deck (Full 18-item quick jump) */
@@ -362,7 +364,7 @@
   justify-content: flex-end;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1140px) {
   .coverflow-stage {
     --deck-offset: 165px;
     height: 410px;
@@ -400,9 +402,17 @@
     min-height: 44px;
   }
 
+  .coverflow-controls {
+    justify-content: center;
+  }
+
+  .coverflow-dots {
+    justify-content: center;
+  }
+
   .coverflow-dot {
-    min-width: 12px;
-    min-height: 12px;
+    min-width: 10px;
+    min-height: 10px;
   }
 
   .coverflow-rail__btn {

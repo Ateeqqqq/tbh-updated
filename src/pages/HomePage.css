@@ -102,6 +102,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  width: auto;
+  max-width: fit-content;
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   font-weight: 700;

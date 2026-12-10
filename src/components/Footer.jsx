@@ -40,7 +40,7 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
-      <div className="container">
+      <div className="site-footer__inner">
         <div className="site-footer__grid">
           <div>
             <BrandLogo variant="simple" size="md" surface="dark" to="/" />

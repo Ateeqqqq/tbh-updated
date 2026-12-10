@@ -1,8 +1,8 @@
 .tech-stack {
   background-color: var(--color-black);
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(255, 106, 0, 0.2), transparent 44%),
-    radial-gradient(circle at 85% 80%, rgba(255, 138, 61, 0.14), transparent 40%);
+    radial-gradient(circle at 18% 20%, rgba(255, 106, 0, 0.22), transparent 44%),
+    radial-gradient(circle at 85% 80%, rgba(204, 82, 0, 0.16), transparent 40%);
   color: var(--text-on-dark);
   padding-block: var(--section-py);
   border-top: 1px solid var(--border-on-dark);
@@ -41,7 +41,7 @@
 
 .tech-stack__tab {
   min-height: 44px;
-  padding: 0.6rem 1.25rem;
+  padding: 0.55rem 1.2rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-on-dark);
   background-color: var(--glass-dark);
@@ -52,7 +52,7 @@
   font-weight: 700;
   color: var(--color-white);
   transition:
-    background-color var(--transition-fast),
+    background var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
     transform var(--transition-fast),
@@ -65,107 +65,121 @@
 }
 
 .tech-stack__tab--active {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   border-color: var(--color-primary-orange);
   color: var(--color-black);
   box-shadow: var(--shadow-accent);
 }
 
+/* Squared Block Grid (Matching reference square blocks) */
 .tech-stack__grid {
-  margin-top: 2rem;
+  margin-top: 2.25rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: 1.35rem;
 }
 
-.tech-card {
-  position: relative;
+.tech-stack__grid--three {
+  grid-template-columns: repeat(3, minmax(0, 260px));
+}
+
+.tech-square {
+  aspect-ratio: 1 / 1;
+  width: 100%;
   border-radius: var(--radius-md);
-  border: 1px solid var(--glass-dark-border);
+  border: 1px solid var(--border-on-dark);
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(28, 28, 28, 0.72)
+    155deg,
+    rgba(28, 28, 28, 0.92) 0%,
+    rgba(17, 17, 17, 0.98) 100%
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  padding: 1.5rem;
+  padding: 1.5rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.15rem;
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.85);
   transition:
     border-color var(--transition-fast),
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
-  animation: techCardIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: techSquareIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes techCardIn {
+@keyframes techSquareIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(8px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-.tech-card:hover {
+.tech-square:hover {
   border-color: var(--color-primary-orange);
   transform: translateY(-4px);
   box-shadow: var(--glow-orange);
 }
 
-.tech-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.tech-card__badge {
+.tech-square__icon-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 58px;
+  height: 58px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(
-    135deg,
-    var(--color-primary-orange),
-    var(--color-deep-orange)
-  );
-  color: var(--color-black);
+  background: var(--grad-orange-dark);
+  border: 1px solid rgba(255, 138, 61, 0.45);
+  box-shadow: 0 12px 26px -10px rgba(255, 106, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.tech-square__code {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 8px 20px -8px rgba(255, 106, 0, 0.55);
-}
-
-.tech-card__role {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-pale-peach);
-}
-
-.tech-card__name {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 800;
+  letter-spacing: 0.04em;
   color: var(--color-white);
 }
 
-.tech-card__detail {
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--text-on-dark-muted);
+.tech-square__title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--color-white);
+  overflow-wrap: break-word;
+}
+
+.tech-square__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.tech-square__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.tech-square__dot--active {
+  background: var(--grad-orange-deep);
+  box-shadow: 0 0 8px rgba(255, 106, 0, 0.55);
 }
 
 @media (max-width: 1024px) {
-  .tech-stack__grid {
+  .tech-stack__grid,
+  .tech-stack__grid--three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -176,13 +190,34 @@
     line-height: 1.12;
   }
 
-  .tech-stack__grid {
-    grid-template-columns: 1fr;
+  .tech-stack__grid,
+  .tech-stack__grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .tech-square {
+    padding: 1rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .tech-square__icon-box {
+    width: 46px;
+    height: 46px;
+  }
+
+  .tech-square__code {
+    font-size: 0.88rem;
+  }
+
+  .tech-square__title {
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tech-card {
+  .tech-square {
     animation: none;
   }
 }

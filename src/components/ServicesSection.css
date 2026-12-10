@@ -59,7 +59,7 @@
 }
 
 .services-filter__btn--active {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   border-color: var(--color-deep-orange);
   color: var(--color-black);
   font-weight: 700;
@@ -227,8 +227,8 @@
 }
 
 .pack-card__badge--recommended {
-  background-color: var(--color-primary-orange);
-  border-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
+  border-color: var(--color-deep-orange);
   color: var(--color-black);
   font-weight: 700;
 }
@@ -294,8 +294,8 @@
 }
 
 .pack-card__cta .btn {
-  width: 100%;
-  justify-content: space-between;
+  width: auto;
+  max-width: fit-content;
 }
 
 /* Bottom Services CTA Strip */

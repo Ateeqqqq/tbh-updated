@@ -11,6 +11,24 @@ export const BRAND_LOGOS = {
     'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia/refs/heads/main/tbm.png',
 };
 
+export const HERO_STUDIO_SLIDES = [
+  {
+    id: 'studio-team',
+    imageUrl: '/images/hero/0xjpgxf184a2.jpg',
+    alt: 'The Buzz Media collaborative agency team, screens, and warm natural studio workspace',
+  },
+  {
+    id: 'brand-neon',
+    imageUrl: '/images/hero/7604b91c.jpg',
+    alt: 'Tactile brand identity, digital screens, packaging, and orange agency neon interior',
+  },
+  {
+    id: 'engineering-desk',
+    imageUrl: '/images/hero/input_8c724d_6.jpg',
+    alt: 'Tech and engineering collaborative workstation with multi-screens and UI wireframes',
+  },
+];
+
 export const NAVIGATION_ITEMS = [
   { id: 'home', label: 'Home', to: '/' },
   { id: 'about', label: 'About', to: '/about' },
@@ -244,32 +262,71 @@ export const PLACEHOLDER_METRICS = [
 ];
 
 /**
- * Editorial Manifesto & Founder-Led Philosophy
+ * Dedicated Search, AEO & GEO Section Data
+ * Strictly focused on search & answer discoverability—no invented rankings or traffic claims.
  */
-export const MANIFESTO_DATA = {
-  eyebrow: 'Founder Manifesto · About The Buzz Media',
-  quotePrefix: 'Attention is earned through',
-  quoteEmphasis: 'clarity, craft, and consistency',
-  quoteSuffix: '—never noise.',
-  leadParagraph:
-    'Most growing businesses do not suffer from a lack of tools. They suffer from disconnected execution: one vendor running ads, another building a slow website, and nobody owning how the customer actually experiences the brand.',
-  bodyParagraph:
-    'At The Buzz Media, we unite strategy, creative production, and software engineering under one roof in Hyderabad. We focus on practical systems that build lasting trust, capture qualified demand, and turn attention into measurable revenue.',
+export const SEO_FOCUS_DATA = {
+  eyebrow: 'Search, AEO & GEO Architecture',
+  headlinePrefix: 'Be the brand buyers find across',
+  headlineAccent: 'Google, Maps & AI answers.',
+  description:
+    'Search behavior has shifted beyond ten blue links. We combine Technical SEO, Local SEO, On-Page & Content Architecture, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) so your brand is structured for both search crawlers and modern AI engines.',
   pillars: [
     {
+      id: 'technical-speed',
       index: '01',
-      title: 'Attention with substance',
-      copy: 'Creative hooks and studio visuals built around what makes your offer genuinely credible—not hollow clickbait.',
+      tabLabel: 'Technical & Speed',
+      title: 'Technical & Speed Foundations',
+      tag: 'CRAWL · CORE WEB VITALS',
+      summary:
+        'Clean site architecture, fast rendering, canonical hygiene, XML sitemaps, and structured JSON-LD schema so search bots index every key page cleanly.',
+      checklist: [
+        'Core Web Vitals & mobile speed optimization',
+        'Semantic HTML hierarchy & clean URL structure',
+        'Indexation, robots, canonicals & JSON-LD schema',
+      ],
     },
     {
+      id: 'local-map-pack',
       index: '02',
-      title: 'Trust before the pitch',
-      copy: 'Fast, clear websites and coherent brand design that answer buyer questions before a sales call ever begins.',
+      tabLabel: 'Local & Map Pack',
+      title: 'Local & Map Pack Visibility',
+      tag: 'HYDERABAD & REGIONAL SEARCH',
+      summary:
+        'Position your business where nearby high-intent buyers search—aligning Google Business Profile signals, regional landing pages, and consistent location citations.',
+      checklist: [
+        'Google Business Profile category & service tuning',
+        'Location-intent landing pages for Hyderabad & beyond',
+        'NAP consistency & local trust signals',
+      ],
     },
     {
+      id: 'search-intent-content',
       index: '03',
-      title: 'Practical conversion systems',
-      copy: 'WhatsApp automation, search visibility (SEO, AEO & GEO), and CRM workflows engineered to compound every campaign.',
+      tabLabel: 'Intent & Content',
+      title: 'Search Intent & Content Structure',
+      tag: 'ON-PAGE ARCHITECTURE',
+      summary:
+        'Topic clusters, internal linking, and conversion-focused service pages mapped directly to commercial buyer questions rather than thin keyword filler.',
+      checklist: [
+        'Commercial & problem-aware keyword mapping',
+        'Hub-and-spoke internal linking architecture',
+        'Clear headings, meta tags & conversion CTAs',
+      ],
+    },
+    {
+      id: 'ai-aeo-geo',
+      index: '04',
+      tabLabel: 'AI Answer & GEO',
+      title: 'AI Answer & GEO Readiness',
+      tag: 'AEO · GENERATIVE ENGINE OPT.',
+      summary:
+        'Structure brand entities, direct Q&A blocks, and authoritative claims so AI assistants and answer engines understand who you serve and cite you accurately.',
+      checklist: [
+        'Direct-answer FAQ & schema blocks for AEO',
+        'Clear entity definitions for AI knowledge graphs',
+        'Citation-friendly brand & service positioning (GEO)',
+      ],
     },
   ],
 };
@@ -913,96 +970,26 @@ export const TECH_STACK_TABS = [
 
 export const TECH_STACK_ITEMS = {
   mobile: [
-    {
-      name: 'Flutter',
-      code: 'FL',
-      role: 'Cross-Platform Apps',
-      detail: 'Single codebase iOS & Android apps with native 60fps UI craft.',
-    },
-    {
-      name: 'Android',
-      code: 'AD',
-      role: 'Native Ecosystem',
-      detail: 'Performance-tuned builds tailored for high-reach Indian & global devices.',
-    },
-    {
-      name: 'iOS',
-      code: 'iO',
-      role: 'Apple Experience',
-      detail: 'Polished gestures, smooth animations, and App Store guideline compliance.',
-    },
-    {
-      name: 'Playstore',
-      code: 'PS',
-      role: 'Store Launch & ASO',
-      detail: 'Release pipelines, listing optimization, and rollout monitoring.',
-    },
+    { name: 'Flutter', code: 'FL', dots: 5 },
+    { name: 'Android', code: 'AD', dots: 5 },
+    { name: 'iOS', code: 'iO', dots: 5 },
+    { name: 'Playstore', code: 'PS', dots: 4 },
   ],
   web: [
-    {
-      name: 'HTML5 / CSS3',
-      code: 'H5',
-      role: 'Semantic & Responsive',
-      detail: 'Pixel-accurate editorial layouts with fluid typography and fast paint.',
-    },
-    {
-      name: 'JavaScript',
-      code: 'JS',
-      role: 'Interactive Frontends',
-      detail: 'Modern React & ES modules powering fast, app-like web experiences.',
-    },
-    {
-      name: 'WordPress',
-      code: 'WP',
-      role: 'CMS & Content Teams',
-      detail: 'Custom themes and clean publishing workflows clients can update easily.',
-    },
-    {
-      name: 'Wix / Custom UI',
-      code: 'WX',
-      role: 'Rapid Brand Launches',
-      detail: 'Bespoke visual components and rapid turnaround brand storefronts.',
-    },
+    { name: 'HTML5 / CSS3', code: 'H5', dots: 5 },
+    { name: 'JavaScript', code: 'JS', dots: 5 },
+    { name: 'WordPress', code: 'WP', dots: 5 },
+    { name: 'Wix / Custom UI', code: 'WX', dots: 4 },
   ],
   programming: [
-    {
-      name: 'Python',
-      code: 'PY',
-      role: 'AI, Parsing & Automation',
-      detail: 'Data workflows, AI document parsers, and scalable backend services.',
-    },
-    {
-      name: 'C / C++',
-      code: 'C+',
-      role: 'Systems & Performance',
-      detail: 'Low-level compute modules and foundational algorithmic engineering.',
-    },
-    {
-      name: 'Java',
-      code: 'JV',
-      role: 'Enterprise Logic',
-      detail: 'Reliable multi-tier business systems and ERP-grade backend services.',
-    },
+    { name: 'Python', code: 'PY', dots: 5 },
+    { name: 'C / C++', code: 'C+', dots: 4 },
+    { name: 'Java', code: 'JV', dots: 4 },
   ],
   backend: [
-    {
-      name: 'MySQL',
-      code: 'SQL',
-      role: 'Relational Data',
-      detail: 'Structured schemas for inventory, billing, orders, and reporting.',
-    },
-    {
-      name: 'FastAPI',
-      code: 'FA',
-      role: 'High-Speed APIs',
-      detail: 'Async Python APIs with clean validation and crisp endpoint throughput.',
-    },
-    {
-      name: 'Firebase',
-      code: 'FB',
-      role: 'Realtime & Auth',
-      detail: 'Instant authentication, cloud functions, and realtime sync.',
-    },
+    { name: 'MySQL', code: 'SQL', dots: 5 },
+    { name: 'FastAPI', code: 'FA', dots: 5 },
+    { name: 'Firebase', code: 'FB', dots: 5 },
   ],
 };
 

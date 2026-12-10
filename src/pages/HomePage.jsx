@@ -1,7 +1,7 @@
 import { HOME_TEASERS } from '../data/agencyData';
 import { Link } from '../router/Router';
 import { HeroSection } from '../components/HeroSection';
-import { ManifestoSection } from '../components/ManifestoSection';
+import { SeoSection } from '../components/SeoSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { PortfolioCoverflow } from '../components/PortfolioCoverflow';
 import { TechStackSection } from '../components/TechStackSection';
@@ -13,7 +13,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
-      <ManifestoSection />
+      <SeoSection />
       <PortfolioCoverflow isPreview={true} />
       <TechStackSection />
       <TestimonialsSection />

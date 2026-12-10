@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   CLIENT_PROJECTS,
-  FEATURED_HOME_PROJECT_SLUGS,
   PROJECT_CATEGORIES,
 } from '../data/agencyData';
 import { Link, useLocation, useNavigate } from '../router/Router';
@@ -73,16 +72,12 @@ export function PortfolioCoverflow({ isPreview = false }) {
     }
   }, [isPreview, location.search]);
 
-  const baseProjects = isPreview
-    ? CLIENT_PROJECTS.filter((p) =>
-        FEATURED_HOME_PROJECT_SLUGS.includes(p.slug)
-      )
-    : CLIENT_PROJECTS;
-
   const visibleProjects =
     isPreview || activeCategory === 'all'
-      ? baseProjects
-      : baseProjects.filter((project) => project.category === activeCategory);
+      ? CLIENT_PROJECTS
+      : CLIENT_PROJECTS.filter(
+          (project) => project.category === activeCategory
+        );
 
   const total = visibleProjects.length;
   const safeIndex = total > 0 ? activeIndex % total : 0;
@@ -153,7 +148,7 @@ export function PortfolioCoverflow({ isPreview = false }) {
 
           <p className="coverflow-header__desc">
             {isPreview
-              ? 'Swipe or click through a curated preview of our client builds—then explore all 18 launches on our dedicated Work page.'
+              ? 'Swipe or click through all 18 live client builds in our 3D deck—or open the Work page to filter by industry.'
               : 'Browse all 18 live launches across D2C retail, healthcare, real estate, education, and custom software using the 3D deck or industry filters.'}
           </p>
         </div>

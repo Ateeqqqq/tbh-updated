@@ -1,19 +1,36 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AGENCY_PROFILE,
   FOUNDER_PROFILE,
+  HERO_STUDIO_SLIDES,
   PLACEHOLDER_METRICS,
 } from '../data/agencyData';
 import { Link } from '../router/Router';
-import { HeroSphereVisual } from './HeroSphereVisual';
 import { ArrowUpRightIcon, UserIcon } from './Icons';
 import './HeroSection.css';
 
 export function HeroSection() {
   const [photoError, setPhotoError] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [failedSlides, setFailedSlides] = useState({});
 
   const compactStats = PLACEHOLDER_METRICS.slice(0, 3);
   const hasFounderPhoto = Boolean(FOUNDER_PROFILE.founderPhoto) && !photoError;
+
+  useEffect(() => {
+    if (isPaused || HERO_STUDIO_SLIDES.length <= 1) return undefined;
+
+    const interval = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_STUDIO_SLIDES.length);
+    }, 3500);
+
+    return () => window.clearInterval(interval);
+  }, [isPaused]);
+
+  const handleSlideError = (id) => {
+    setFailedSlides((prev) => ({ ...prev, [id]: true }));
+  };
 
   return (
     <section id="home" className="hero-section">
@@ -64,14 +81,66 @@ export function HeroSection() {
           </p>
         </div>
 
-        {/* Right Column: Clean Floating Sphere Showcase + Subtle Founder Portrait Slot */}
+        {/* Right Column: Pure 3-Image Auto-Scrolling Studio Slider + Founder Slot */}
         <div className="hero-right">
           <div className="hero-showcase">
-            <HeroSphereVisual
-              variant="hero"
-              topLabel="BUZZ = ATTENTION"
-              bottomLabel="HYD · INDIA"
-            />
+            <div
+              className="hero-slider-box"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
+              aria-roledescription="carousel"
+              aria-label="The Buzz Media studio highlights"
+            >
+              <div className="hero-slider-viewport">
+                <div className="hero-slider-stage">
+                  {HERO_STUDIO_SLIDES.map((slide, idx) => {
+                    const isActive = idx === activeSlide;
+                    const isFailed = Boolean(failedSlides[slide.id]);
+
+                    return (
+                      <div
+                        key={slide.id}
+                        className={`hero-slide ${
+                          isActive ? 'hero-slide--active' : ''
+                        }`}
+                        aria-hidden={!isActive}
+                      >
+                        {!isFailed ? (
+                          <img
+                            src={slide.imageUrl}
+                            alt={slide.alt}
+                            className="hero-slide__img"
+                            onError={() => handleSlideError(slide.id)}
+                          />
+                        ) : (
+                          <div
+                            className="hero-slide__fallback"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="hero-slider-dots" aria-label="Slide controls">
+                {HERO_STUDIO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    className={`hero-slider-dot ${
+                      idx === activeSlide ? 'hero-slider-dot--active' : ''
+                    }`}
+                    aria-label={`Show slide ${idx + 1}`}
+                    aria-current={idx === activeSlide ? 'true' : undefined}
+                    onClick={() => setActiveSlide(idx)}
+                  />
+                ))}
+              </div>
+            </div>
 
             <div className="hero-founder-slot">
               {hasFounderPhoto ? (

@@ -45,6 +45,17 @@
   padding: 4px;
 }
 
+.brand-logo--on-dark .brand-logo__media {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-radius: var(--radius-xs);
+  padding: 3px 6px;
+}
+
+.brand-logo--on-dark .brand-logo__img--framed {
+  background-color: transparent;
+  padding: 0;
+}
+
 .brand-logo__fallback {
   display: inline-flex;
   align-items: center;
@@ -53,7 +64,7 @@
   min-width: 44px;
   padding-inline: 0.7rem;
   border-radius: var(--radius-xs);
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   color: var(--color-black);
   font-family: var(--font-heading);
   font-weight: 800;

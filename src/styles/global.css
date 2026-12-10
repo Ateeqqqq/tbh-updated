@@ -102,7 +102,7 @@ p {
   outline-offset: 3px;
 }
 
-/* Editorial Full-Width Container */
+/* Editorial Centered Container */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -209,7 +209,7 @@ p {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   flex-shrink: 0;
 }
 
@@ -267,14 +267,14 @@ p {
 }
 
 .btn--primary {
-  background-color: var(--color-primary-orange);
+  background: var(--grad-orange-deep);
   color: var(--color-black);
   border-color: var(--color-deep-orange);
   box-shadow: var(--shadow-accent);
 }
 
 .btn--primary:hover {
-  background-color: var(--color-soft-orange);
+  background: var(--grad-orange-hover);
   border-color: var(--color-primary-orange);
   color: var(--color-black);
   transform: translateY(-1px);
@@ -368,7 +368,8 @@ p {
   }
 
   :root {
-    --container-gutter: 1.1rem;
+    --container-max: 100%;
+    --container-gutter: 1.15rem;
     --section-py: 3.25rem;
     --header-height: 74px;
   }

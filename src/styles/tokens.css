@@ -59,8 +59,8 @@
   --text-display: clamp(2.85rem, 6vw, 5.25rem);
 
   /* 4. Spacing, Layout & Radii */
-  --container-max: none;
-  --container-gutter: clamp(1.25rem, 3.6vw, 4rem);
+  --container-max: 1240px;
+  --container-gutter: clamp(1.5rem, 3vw, 2.5rem);
   --section-py: clamp(4rem, 7vw, 6.5rem);
   --header-height: 88px;
 
@@ -80,6 +80,9 @@
   --glass-light-border: rgba(255, 106, 0, 0.24);
   --glass-dark: rgba(28, 28, 28, 0.68);
   --glass-dark-border: rgba(255, 138, 61, 0.28);
+  --grad-orange-deep: linear-gradient(135deg, #FF8A3D 0%, #FF6A00 55%, #CC5200 100%);
+  --grad-orange-dark: linear-gradient(135deg, #FF6A00 0%, #CC5200 58%, #1C1C1C 100%);
+  --grad-orange-hover: linear-gradient(135deg, #FF8A3D 0%, #FF6A00 62%, #E05800 100%);
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
   --transition-base: 300ms cubic-bezier(0.22, 1, 0.36, 1);
   --transition-slow: 600ms cubic-bezier(0.22, 1, 0.36, 1);
