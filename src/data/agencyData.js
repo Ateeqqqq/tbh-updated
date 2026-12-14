@@ -34,6 +34,8 @@ export const NAVIGATION_ITEMS = [
   { id: 'about', label: 'About', to: '/about' },
   { id: 'services', label: 'Services', to: '/services' },
   { id: 'work', label: 'Work', to: '/work' },
+  { id: 'case-studies', label: 'Case Studies', to: '/case-studies' },
+  { id: 'blog', label: 'Blog', to: '/blog' },
   { id: 'contact', label: 'Contact', to: '/contact' },
 ];
 
@@ -44,57 +46,37 @@ export const NAVIGATION_ITEMS = [
 export const HEADER_CONFIG_BY_ROUTE = {
   '/': {
     routeBadge: 'Hyderabad Studio',
-    navItems: [
-      { id: 'home', label: 'Home', to: '/' },
-      { id: 'about', label: 'About', to: '/about' },
-      { id: 'services', label: 'Services', to: '/services' },
-      { id: 'work', label: 'Work', to: '/work' },
-      { id: 'contact', label: 'Contact', to: '/contact' },
-    ],
+    navItems: NAVIGATION_ITEMS,
     cta: { label: 'Book Free Consultation', to: '/contact', variant: 'primary' },
   },
   '/about': {
     routeBadge: 'Founder-Led Story',
-    navItems: [
-      { id: 'about', label: 'About Us', to: '/about' },
-      { id: 'process', label: '4-Step Process', to: '/about#process' },
-      { id: 'services', label: 'Services', to: '/services' },
-      { id: 'work', label: 'Selected Work', to: '/work' },
-      { id: 'home', label: 'Home', to: '/' },
-    ],
-    cta: { label: 'Explore 13 Services', to: '/services', variant: 'dark' },
+    navItems: NAVIGATION_ITEMS,
+    cta: { label: 'Explore Services', to: '/services', variant: 'dark' },
   },
   '/services': {
     routeBadge: 'Services & Packages',
-    navItems: [
-      { id: 'services', label: 'All Services', to: '/services' },
-      { id: 'app-dev', label: 'App Dev', to: '/services?cat=app-dev' },
-      { id: 'growth', label: 'SEO & Growth', to: '/services?cat=growth' },
-      { id: 'tech', label: 'Web & ERP', to: '/services?cat=technology' },
-      { id: 'work', label: 'Client Work', to: '/work' },
-    ],
+    navItems: NAVIGATION_ITEMS,
     cta: { label: 'Book Free Consultation', to: '/contact', variant: 'primary' },
   },
   '/work': {
     routeBadge: '18 Live Projects',
-    navItems: [
-      { id: 'work', label: 'All Work (18)', to: '/work' },
-      { id: 'ecommerce', label: 'E-Commerce', to: '/work?cat=ecommerce' },
-      { id: 'tech', label: 'Tech & SaaS', to: '/work?cat=tech' },
-      { id: 'services', label: 'Services', to: '/services' },
-      { id: 'home', label: 'Home', to: '/' },
-    ],
+    navItems: NAVIGATION_ITEMS,
     cta: { label: 'Start a Project', to: '/contact', variant: 'primary' },
+  },
+  '/case-studies': {
+    routeBadge: 'Client Case Studies',
+    navItems: NAVIGATION_ITEMS,
+    cta: { label: 'Start Your Build', to: '/contact', variant: 'primary' },
+  },
+  '/blog': {
+    routeBadge: 'Founder Insights',
+    navItems: NAVIGATION_ITEMS,
+    cta: { label: 'Book Free Consultation', to: '/contact', variant: 'primary' },
   },
   '/contact': {
     routeBadge: 'Direct Inquiry',
-    navItems: [
-      { id: 'contact', label: 'Consultation', to: '/contact' },
-      { id: 'services', label: 'Services', to: '/services' },
-      { id: 'work', label: 'Work', to: '/work' },
-      { id: 'about', label: 'About', to: '/about' },
-      { id: 'home', label: 'Home', to: '/' },
-    ],
+    navItems: NAVIGATION_ITEMS,
     cta: { label: 'Call 97030 12914', href: 'tel:9703012914', variant: 'dark' },
   },
 };
@@ -194,14 +176,33 @@ export const AGENCY_PROFILE = {
 };
 
 export const FOUNDER_PROFILE = {
-  founderPhoto: null, // Intentionally null until founder portrait URL is provided
-  photoAlt: 'Founder of The Buzz Media — Portrait Placeholder',
+  founderPhoto:
+    'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia/refs/heads/main/BG.jpeg',
+  cutoutPhoto:
+    'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia/refs/heads/main/BG%20less.png',
+  photoAlt: 'Founder of The Buzz Media — Hyderabad Digital Growth & Tech Studio',
   role: 'Founder-Led Digital Growth, Creative & Tech Studio',
   locationLabel: 'Hyderabad, India',
   placeholderLabel: 'Founder Portrait Slot',
   directAccessNote:
     'Every strategy call, creative sprint, and product launch is led directly by our core team—never handed off to junior account layers.',
 };
+
+export const HERO_PILLARS = [
+  { num: '#01', title: 'Websites & Apps', to: '/services?cat=technology' },
+  { num: '#02', title: 'SEO / AEO / GEO', to: '/services?cat=growth' },
+  { num: '#03', title: 'Performance & Social Media', to: '/services?cat=growth' },
+  { num: '#04', title: 'Creative & Automation', to: '/services?cat=automation' },
+];
+
+export const PLATFORM_MARKS = [
+  { id: 'google', name: 'Google' },
+  { id: 'meta', name: 'Meta' },
+  { id: 'wordpress', name: 'WordPress' },
+  { id: 'wix', name: 'Wix' },
+  { id: 'flutter', name: 'Flutter' },
+  { id: 'python', name: 'Python / FastAPI' },
+];
 
 export const ABOUT_SECTION_DATA = {
   eyebrow: 'About The Buzz Media · Hyderabad',
@@ -1279,5 +1280,205 @@ export const CLIENT_PROJECTS = [
     url: 'https://pharmasave.co.in/',
     imageUrl:
       'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/WhatsApp%20Image%202026-09-13%20at%2012.56.09%20PM.jpeg',
+  },
+];
+
+
+/**
+ * Case Studies Data (/case-studies)
+ * Grounded strictly in real client builds from CLIENT_PROJECTS — zero fabricated stats.
+ */
+export const CASE_STUDY_CATEGORIES = [
+  { id: 'all', label: 'All Case Studies' },
+  { id: 'realestate', label: 'Interiors & PropTech' },
+  { id: 'ecommerce', label: 'E-Commerce & D2C' },
+  { id: 'tech', label: 'SaaS & Tech' },
+  { id: 'health-edu', label: 'Health & Rehab' },
+];
+
+export const CASE_STUDIES_DATA = [
+  {
+    id: 'cs-interior-solutions',
+    slug: 'interior-solutions',
+    category: 'realestate',
+    categoryLabel: 'Interiors & Construction',
+    title: 'Interior Solutions',
+    url: 'https://www.interiorsolutionsho.com/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/Int-Sol-and-Const/refs/heads/main/WhatsApp%20Image%202026-12-10%20at%205.32.50%20PM.jpeg',
+    challenge:
+      'Present turnkey interior and construction capabilities with high visual trust so residential and commercial prospects can evaluate craftsmanship before booking a site visit.',
+    buildScope: [
+      'Responsive corporate & portfolio web architecture',
+      'Project showcase layout with mobile-first inquiry routing',
+      'Local Hyderabad search structure & fast asset delivery',
+    ],
+    outcome:
+      'Live digital storefront positioning Interior Solutions clearly for inbound consultation requests.',
+  },
+  {
+    id: 'cs-nexus-doc',
+    slug: 'nexus-document-parser',
+    category: 'tech',
+    categoryLabel: 'SaaS & AI Parsing',
+    title: 'Nexus Document Parser',
+    url: 'https://nexusdoc.io/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/nexus-document-parser.webp',
+    challenge:
+      'Translate technical document-parsing capabilities into a clean, scannable SaaS product experience for operators and engineering teams.',
+    buildScope: [
+      'Product-led SaaS UI/UX & workflow storytelling',
+      'Clean feature hierarchy & conversion-focused CTAs',
+      'Technical SEO & structured metadata setup',
+    ],
+    outcome:
+      'Production SaaS web platform clearly communicating parsing workflows and onboarding paths.',
+  },
+  {
+    id: 'cs-ameerah',
+    slug: 'ameerah',
+    category: 'ecommerce',
+    categoryLabel: 'Luxury Fragrances · D2C',
+    title: 'Ameerah',
+    url: 'https://www.ameerahperfume.com/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/Ameerah_Perfume_1600x800.webp',
+    challenge:
+      'Capture luxury fragrance positioning online with tactile visual storytelling and friction-free mobile shopping.',
+    buildScope: [
+      'Editorial D2C e-commerce storefront design',
+      'High-impact product visual framing & mobile checkout flow',
+      'Brand creative direction & ad-ready landing structure',
+    ],
+    outcome:
+      'Cohesive luxury D2C storefront ready for paid social acquisition and direct online orders.',
+  },
+  {
+    id: 'cs-flippy',
+    slug: 'flippy',
+    category: 'ecommerce',
+    categoryLabel: 'Consumer Brand',
+    title: 'Flippy',
+    url: 'https://flippyworld.com/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/flippy.webp',
+    challenge:
+      'Build an energetic, fast-loading consumer brand presence that communicates product value within seconds on mobile.',
+    buildScope: [
+      'Custom responsive web design & interactive product sections',
+      'Performance-optimized image delivery & clean UI',
+      'Direct inquiry & conversion pathway setup',
+    ],
+    outcome:
+      'Live consumer brand platform built for speed, clarity, and campaign traffic.',
+  },
+  {
+    id: 'cs-zline',
+    slug: 'z-line-fitness-rehab',
+    category: 'health-edu',
+    categoryLabel: 'Fitness & Rehab',
+    title: 'Z-Line Fitness & Rehab',
+    url: 'https://zlinefitnessrehab.com/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/zline-fitness.webp',
+    challenge:
+      'Combine clinical physiotherapy credibility with modern fitness coaching in a clear, approachable digital experience.',
+    buildScope: [
+      'Service-focused healthcare & rehab web architecture',
+      'Clear program breakdown & appointment inquiry flow',
+      'Local search & mobile-friendly navigation',
+    ],
+    outcome:
+      'Trust-first web presence helping clients explore rehab programs and book consultations.',
+  },
+  {
+    id: 'cs-propcity',
+    slug: 'propcity',
+    category: 'realestate',
+    categoryLabel: 'PropTech Platform',
+    title: 'PropCity',
+    url: 'https://www.propthings.in/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/propcity.webp',
+    challenge:
+      'Organize real estate listings and advisory services into an intuitive, fast-browsing PropTech platform.',
+    buildScope: [
+      'Structured property discovery UI & responsive grid',
+      'Lead capture & WhatsApp-ready buyer routing',
+      'SEO-friendly page hierarchy for regional search',
+    ],
+    outcome:
+      'Live PropTech platform streamlining property exploration and buyer inquiries.',
+  },
+];
+
+/**
+ * Founder-Led Blog & Guides (/blog)
+ */
+export const BLOG_CATEGORIES = [
+  { id: 'all', label: 'All Articles' },
+  { id: 'web-engineering', label: 'Web Engineering' },
+  { id: 'mobile-apps', label: 'Mobile Apps' },
+  { id: 'seo-aeo-geo', label: 'SEO / AEO / GEO' },
+  { id: 'digital-growth', label: 'Digital Growth' },
+];
+
+export const BLOG_POSTS = [
+  {
+    id: 'blog-seo-aeo-geo',
+    category: 'seo-aeo-geo',
+    categoryLabel: 'SEO / AEO / GEO',
+    readTime: '5 min read',
+    title: 'SEO, AEO & GEO: How Hyderabad Brands Win Search Beyond Ten Blue Links',
+    excerpt:
+      'Why modern discoverability requires clean technical SEO, direct-answer AEO blocks, and entity-clear GEO structure for AI assistants.',
+    sections: [
+      'Search behavior has shifted from keyword-stuffed pages to direct answers. Buyers now ask Google, Maps, ChatGPT, and Gemini specific commercial questions before they ever click a website.',
+      'Technical SEO remains the foundation: fast Core Web Vitals, clean canonicals, semantic headings, and JSON-LD schema ensure crawlers can parse every service and location page.',
+      'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) build on top of that foundation by structuring clear, factual service definitions, FAQs, and entity relationships so AI engines cite your brand accurately.',
+    ],
+  },
+  {
+    id: 'blog-web-speed-trust',
+    category: 'web-engineering',
+    categoryLabel: 'Web Engineering',
+    readTime: '4 min read',
+    title: 'Why Most Agency Websites Fail Conversion Before the First Scroll',
+    excerpt:
+      'Practical engineering principles we use at The Buzz Media to turn slow brochure sites into fast, high-trust conversion systems.',
+    sections: [
+      'A slow or cluttered hero costs attention in the first three seconds. Visitors need to immediately see who you are, what problem you solve, and the clearest next step.',
+      'Instead of heavy unoptimized sliders or generic templates, we pair crisp typography, lightweight CSS/React architecture, and direct WhatsApp or consultation routing.',
+      'When design, copy, and engineering are built by one cohesive team, every landing page supports paid ads, organic search, and founder credibility simultaneously.',
+    ],
+  },
+  {
+    id: 'blog-flutter-app-launch',
+    category: 'mobile-apps',
+    categoryLabel: 'Mobile Apps',
+    readTime: '5 min read',
+    title: 'Shipping Flutter Apps Through Play Store & App Store Without Surprises',
+    excerpt:
+      'A practical checklist covering UI/UX flows, API integration, store compliance, push notifications, and post-launch support.',
+    sections: [
+      'Building a mobile app is only half the journey—getting through Google Play Store and Apple App Store review cleanly requires planning privacy disclosures, permissions, and account flows early.',
+      'With Flutter, we ship a single high-performance codebase across Android and iOS while keeping native 60fps gestures and clean REST or FastAPI/Firebase backend sync.',
+      'Before launch, we instrument event analytics and push notification pipelines so founders can measure retention and iterate immediately after release.',
+    ],
+  },
+  {
+    id: 'blog-whatsapp-growth-systems',
+    category: 'digital-growth',
+    categoryLabel: 'Digital Growth',
+    readTime: '4 min read',
+    title: 'Connecting Paid Ads Directly to WhatsApp Automation & CRM Pipelines',
+    excerpt:
+      'How Indian SMEs and D2C brands reduce lead drop-off by pairing Meta/Google campaigns with instant WhatsApp Business API workflows.',
+    sections: [
+      'Running ads to a slow contact form creates unnecessary friction—especially on mobile where most buyers prefer messaging directly on WhatsApp.',
+      'By connecting ad clicks and landing pages to official WhatsApp Business API flows, brands can qualify inquiries, share catalogs, and route hot leads to sales teams in seconds.',
+      'Combined with disciplined creative testing and clear offer positioning, automated follow-ups turn existing ad spend into a more predictable pipeline.',
+    ],
   },
 ];

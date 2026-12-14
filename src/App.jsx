@@ -6,6 +6,8 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { WorkPage } from './pages/WorkPage';
+import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 
 const ROUTE_TITLES = {
@@ -13,6 +15,8 @@ const ROUTE_TITLES = {
   '/about': 'About & 4-Step Process — The Buzz Media | Hyderabad',
   '/services': '13 Integrated Services — The Buzz Media | Hyderabad',
   '/work': 'Selected Client Work (18 Projects) — The Buzz Media',
+  '/case-studies': 'Client Case Studies — The Buzz Media | Hyderabad',
+  '/blog': 'Founder Insights & Guides — The Buzz Media | Hyderabad',
   '/contact': 'Book Free Consultation & Contact — The Buzz Media',
 };
 
@@ -21,6 +25,8 @@ const ROUTE_THEME_CLASSES = {
   '/about': 'page-theme--about',
   '/services': 'page-theme--services',
   '/work': 'page-theme--work',
+  '/case-studies': 'page-theme--case-studies',
+  '/blog': 'page-theme--blog',
   '/contact': 'page-theme--contact',
 };
 
@@ -42,6 +48,8 @@ function AppShell() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/work" element={<WorkPage />} />
+          <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/blog" element={<BlogPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>

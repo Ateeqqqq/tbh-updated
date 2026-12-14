@@ -1,173 +1,188 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   AGENCY_PROFILE,
+  CLIENT_PROJECTS,
   FOUNDER_PROFILE,
-  HERO_STUDIO_SLIDES,
-  PLACEHOLDER_METRICS,
+  HERO_PILLARS,
 } from '../data/agencyData';
 import { Link } from '../router/Router';
 import { ArrowUpRightIcon, UserIcon } from './Icons';
 import './HeroSection.css';
 
+const FEATURED_HERO_PROJECTS = ['interior-solutions', 'nexus-document-parser', 'ameerah']
+  .map((slug) => CLIENT_PROJECTS.find((p) => p.slug === slug))
+  .filter(Boolean);
+
 export function HeroSection() {
-  const [photoError, setPhotoError] = useState(false);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [failedSlides, setFailedSlides] = useState({});
+  const [cutoutError, setCutoutError] = useState(false);
+  const [featuredIdx, setFeaturedIdx] = useState(0);
+  const [cardImgError, setCardImgError] = useState({});
 
-  const compactStats = PLACEHOLDER_METRICS.slice(0, 3);
-  const hasFounderPhoto = Boolean(FOUNDER_PROFILE.founderPhoto) && !photoError;
+  const featured =
+    FEATURED_HERO_PROJECTS[featuredIdx] || FEATURED_HERO_PROJECTS[0];
 
-  useEffect(() => {
-    if (isPaused || HERO_STUDIO_SLIDES.length <= 1) return undefined;
+  const handleNextFeatured = () => {
+    setFeaturedIdx((prev) => (prev + 1) % FEATURED_HERO_PROJECTS.length);
+  };
 
-    const interval = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_STUDIO_SLIDES.length);
-    }, 3500);
-
-    return () => window.clearInterval(interval);
-  }, [isPaused]);
-
-  const handleSlideError = (id) => {
-    setFailedSlides((prev) => ({ ...prev, [id]: true }));
+  const handlePrevFeatured = () => {
+    setFeaturedIdx(
+      (prev) =>
+        (prev - 1 + FEATURED_HERO_PROJECTS.length) %
+        FEATURED_HERO_PROJECTS.length
+    );
   };
 
   return (
-    <section id="home" className="hero-section">
-      <div className="container hero-section__grid">
-        {/* Left Column: Crisp Warm-Cream Editorial Copy + CTAs + 3 Compact Stats */}
-        <div className="hero-left">
-          <div className="hero-status-pill">
-            <span className="hero-status-pill__dot" aria-hidden="true" />
-            <span>Founder-Led Studio · Hyderabad &amp; Global Delivery</span>
-          </div>
+    <section id="home" className="hero-bili">
+      <div className="hero-bili__glow" aria-hidden="true" />
 
-          <h1 className="hero-section__title">
-            <span className="hero-title__line">Buzz = the attention</span>
-            <span className="hero-title__accent">your brand deserves.</span>
-          </h1>
-
-          <p className="hero-section__lead">
-            In Hyderabad, The Buzz Media brings strategy, creative production,
-            high-converting websites, mobile apps, custom software, and
-            measurable growth systems under one founder-led roof.
-          </p>
-
-          <div className="hero-section__actions">
-            <Link to="/contact" className="btn btn--primary">
-              <span>{AGENCY_PROFILE.primaryCtaLabel}</span>
-              <ArrowUpRightIcon size={17} />
-            </Link>
-            <Link to="/work" className="btn btn--outline">
-              <span>Explore Work</span>
-              <ArrowUpRightIcon size={16} />
-            </Link>
-          </div>
-
-          <div className="hero-stats-strip" aria-label="Agency Benchmark Stats">
-            {compactStats.map((metric) => (
-              <div
-                key={metric.id}
-                className="hero-stat-item"
-                data-placeholder={metric.isPlaceholder ? 'true' : 'false'}
-              >
-                <span className="hero-stat-item__value">{metric.value}</span>
-                <span className="hero-stat-item__label">{metric.label}</span>
-              </div>
-            ))}
-          </div>
-          <p className="hero-stats-footnote">
-            * Placeholder benchmark figures (<code>isPlaceholder: true</code>)
-          </p>
+      <div className="container hero-bili__container">
+        <div className="hero-bili__topbar">
+          <span className="hero-bili__eyebrow">
+            <span className="hero-bili__dot" aria-hidden="true" />
+            <span>FOUNDER-LED STUDIO · HYDERABAD &amp; GLOBAL</span>
+          </span>
+          <span className="hero-bili__pill">BUZZ = ATTENTION</span>
         </div>
 
-        {/* Right Column: Pure 3-Image Auto-Scrolling Studio Slider + Founder Slot */}
-        <div className="hero-right">
-          <div className="hero-showcase">
-            <div
-              className="hero-slider-box"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              onFocus={() => setIsPaused(true)}
-              onBlur={() => setIsPaused(false)}
-              aria-roledescription="carousel"
-              aria-label="The Buzz Media studio highlights"
-            >
-              <div className="hero-slider-viewport">
-                <div className="hero-slider-stage">
-                  {HERO_STUDIO_SLIDES.map((slide, idx) => {
-                    const isActive = idx === activeSlide;
-                    const isFailed = Boolean(failedSlides[slide.id]);
+        <div className="hero-bili__stage">
+          {/* Left Column: Bold Tight Display Headline + Concise Copy + CTAs */}
+          <div className="hero-bili__left">
+            <h1 className="hero-bili__title">
+              <span>WE BUILD</span>
+              <span className="hero-bili__title-accent">DIGITAL</span>
+              <span>GROWTH</span>
+            </h1>
 
-                    return (
-                      <div
-                        key={slide.id}
-                        className={`hero-slide ${
-                          isActive ? 'hero-slide--active' : ''
-                        }`}
-                        aria-hidden={!isActive}
-                      >
-                        {!isFailed ? (
-                          <img
-                            src={slide.imageUrl}
-                            alt={slide.alt}
-                            className="hero-slide__img"
-                            onError={() => handleSlideError(slide.id)}
-                          />
-                        ) : (
-                          <div
-                            className="hero-slide__fallback"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </div>
-                    );
-                  })}
+            <p className="hero-bili__desc">
+              Practical websites, mobile apps, SEO / AEO / GEO, and creative
+              systems engineered in Hyderabad to turn attention into measurable
+              action.
+            </p>
+
+            <div className="hero-bili__actions">
+              <Link to="/contact" className="btn btn--primary">
+                <span>Start a Project</span>
+                <ArrowUpRightIcon size={17} />
+              </Link>
+              <Link to="/work" className="btn btn--outline-dark">
+                <span>Our Work</span>
+                <ArrowUpRightIcon size={16} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Center-Right: Floating Background-Less Portrait (BG less.png) */}
+          <div className="hero-bili__portrait-col">
+            {!cutoutError ? (
+              <img
+                src={FOUNDER_PROFILE.cutoutPhoto}
+                alt={FOUNDER_PROFILE.photoAlt}
+                className="hero-bili__portrait"
+                loading="eager"
+                onError={() => setCutoutError(true)}
+              />
+            ) : (
+              <div
+                className="hero-bili__portrait-fallback"
+                aria-label={AGENCY_PROFILE.name}
+              >
+                <UserIcon size={44} />
+                <span>{AGENCY_PROFILE.name}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Right-Side Featured Highlight Card */}
+          {featured && (
+            <aside
+              className="hero-featured-card"
+              aria-label="Featured Client Work"
+            >
+              <div className="hero-featured-card__head">
+                <span className="hero-featured-card__tag">FEATURED WORK</span>
+                <div className="hero-featured-card__arrows">
+                  <button
+                    type="button"
+                    className="hero-featured-card__arrow"
+                    aria-label="Previous featured project"
+                    onClick={handlePrevFeatured}
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    className="hero-featured-card__arrow"
+                    aria-label="Next featured project"
+                    onClick={handleNextFeatured}
+                  >
+                    →
+                  </button>
                 </div>
               </div>
 
-              <div className="hero-slider-dots" aria-label="Slide controls">
-                {HERO_STUDIO_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    className={`hero-slider-dot ${
-                      idx === activeSlide ? 'hero-slider-dot--active' : ''
-                    }`}
-                    aria-label={`Show slide ${idx + 1}`}
-                    aria-current={idx === activeSlide ? 'true' : undefined}
-                    onClick={() => setActiveSlide(idx)}
+              <div className="hero-featured-card__media">
+                {!cardImgError[featured.id] ? (
+                  <img
+                    src={featured.imageUrl}
+                    alt={featured.name}
+                    className="hero-featured-card__img"
+                    onError={() =>
+                      setCardImgError((prev) => ({
+                        ...prev,
+                        [featured.id]: true,
+                      }))
+                    }
                   />
-                ))}
+                ) : (
+                  <div className="hero-featured-card__fallback">
+                    <span>{featured.name}</span>
+                  </div>
+                )}
               </div>
-            </div>
 
-            <div className="hero-founder-slot">
-              {hasFounderPhoto ? (
-                <img
-                  src={FOUNDER_PROFILE.founderPhoto}
-                  alt={FOUNDER_PROFILE.photoAlt}
-                  className="hero-founder-slot__avatar-img"
-                  onError={() => setPhotoError(true)}
-                />
-              ) : (
-                <span className="hero-founder-slot__avatar" aria-hidden="true">
-                  <UserIcon size={16} />
+              <div className="hero-featured-card__body">
+                <span className="hero-featured-card__cat">
+                  {featured.categoryLabel}
                 </span>
-              )}
-              <div className="hero-founder-slot__text">
-                <span className="hero-founder-slot__title">
-                  {hasFounderPhoto
-                    ? FOUNDER_PROFILE.role
-                    : FOUNDER_PROFILE.placeholderLabel}
-                </span>
-                <span className="hero-founder-slot__sub">
-                  {FOUNDER_PROFILE.locationLabel} ·{' '}
-                  {AGENCY_PROFILE.contact.instagramHandle}
-                </span>
+                <h2 className="hero-featured-card__title">{featured.name}</h2>
+
+                <div className="hero-featured-card__footer">
+                  <Link
+                    to="/case-studies"
+                    className="hero-featured-card__link"
+                  >
+                    <span>Case Studies</span>
+                    <ArrowUpRightIcon size={14} />
+                  </Link>
+                  <a
+                    href={featured.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-featured-card__ext"
+                    aria-label={`Visit ${featured.name}`}
+                  >
+                    <ArrowUpRightIcon size={16} />
+                  </a>
+                </div>
               </div>
-            </div>
-          </div>
+            </aside>
+          )}
+        </div>
+
+        {/* Bottom Horizontal Strip Above Section Divider Line */}
+        <div className="hero-bili__bottom-strip" aria-label="Core Capabilities">
+          {HERO_PILLARS.map((pillar) => (
+            <Link
+              key={pillar.num}
+              to={pillar.to}
+              className="hero-bili__strip-item"
+            >
+              <span className="hero-bili__strip-num">{pillar.num}</span>
+              <span className="hero-bili__strip-title">{pillar.title}</span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

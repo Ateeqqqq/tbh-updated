@@ -42,14 +42,14 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.6rem, 1.5vw, 1.5rem);
+  gap: clamp(0.3rem, 0.85vw, 0.85rem);
 }
 
 .site-nav__link {
-  padding: 0.55rem 1.05rem;
+  padding: 0.5rem 0.85rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.8);
@@ -179,13 +179,13 @@
   font-weight: 700;
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1320px) {
   .site-header__socials {
     display: none;
   }
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .site-nav,
   .site-header__desktop-cta {
     display: none;
@@ -196,7 +196,7 @@
   }
 }
 
-@media (min-width: 1021px) {
+@media (min-width: 1121px) {
   .mobile-drawer {
     display: none !important;
   }

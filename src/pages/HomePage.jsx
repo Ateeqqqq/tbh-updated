@@ -1,6 +1,8 @@
 import { HOME_TEASERS } from '../data/agencyData';
 import { Link } from '../router/Router';
 import { HeroSection } from '../components/HeroSection';
+import { PlatformStrip } from '../components/PlatformStrip';
+import { ApproachShowcaseSection } from '../components/ApproachShowcaseSection';
 import { SeoSection } from '../components/SeoSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { PortfolioCoverflow } from '../components/PortfolioCoverflow';
@@ -13,10 +15,12 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
-      <SeoSection />
-      <PortfolioCoverflow isPreview={true} />
+      <PlatformStrip />
       <TechStackSection />
       <TestimonialsSection />
+      <ApproachShowcaseSection />
+      <SeoSection />
+      <PortfolioCoverflow isPreview={true} />
 
       <section className="home-teasers" aria-label="Explore The Buzz Media">
         <div className="container">

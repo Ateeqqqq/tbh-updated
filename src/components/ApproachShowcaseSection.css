@@ -1,0 +1,157 @@
+.approach-band {
+  width: 100%;
+  max-width: none;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  padding-block: var(--section-py);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.approach-headline {
+  margin-top: 0.95rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.2vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+  color: var(--color-black);
+}
+
+.approach-headline span {
+  display: block;
+}
+
+.approach-headline__accent {
+  color: var(--color-deep-orange);
+}
+
+.approach-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.approach-copy {
+  font-size: var(--text-base);
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.approach-prompt {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.approach-actions {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.approach-actions .btn {
+  width: auto;
+  max-width: fit-content;
+}
+
+/* Visual Showcase Row (BG.jpeg + Real Project Imagery) */
+.approach-showcase-row {
+  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.approach-visual-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--color-warm-ivory);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-subtle);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.approach-visual-card:hover {
+  border-color: var(--color-primary-orange);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.approach-visual-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.approach-visual-card__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-black);
+  background: linear-gradient(135deg, var(--color-pale-peach), var(--color-warm-ivory));
+}
+
+.approach-visual-card__tag {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(17, 17, 17, 0.84);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 960px) {
+  .approach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .approach-showcase-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .approach-headline {
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+  }
+
+  .approach-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .approach-actions .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .approach-showcase-row {
+    grid-template-columns: 1fr;
+  }
+}
