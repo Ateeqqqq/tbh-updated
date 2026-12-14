@@ -1,5 +1,6 @@
 import { AGENCY_PROFILE, NAVIGATION_ITEMS } from '../data/agencyData';
 import { Link } from '../router/Router';
+import { trackEmailClick, trackPhoneClick } from '../utils/analytics';
 import { BrandLogo } from './BrandLogo';
 import { SocialLinks } from './SocialLinks';
 import './Footer.css';
@@ -85,13 +86,21 @@ export function Footer() {
 
             <div className="site-footer__contact-list">
               <div className="site-footer__phones">
-                <a href="tel:9703012914" className="site-footer__link">
+                <a
+                  href="tel:9703012914"
+                  className="site-footer__link"
+                  onClick={() => trackPhoneClick('footer')}
+                >
                   97030 12914
                 </a>
                 <span className="site-footer__sep" aria-hidden="true">
                   /
                 </span>
-                <a href="tel:9182041323" className="site-footer__link">
+                <a
+                  href="tel:9182041323"
+                  className="site-footer__link"
+                  onClick={() => trackPhoneClick('footer')}
+                >
                   9182041323
                 </a>
               </div>
@@ -99,6 +108,7 @@ export function Footer() {
               <a
                 href={`mailto:${AGENCY_PROFILE.contact.email}`}
                 className="site-footer__link"
+                onClick={() => trackEmailClick('footer')}
               >
                 {AGENCY_PROFILE.contact.email}
               </a>

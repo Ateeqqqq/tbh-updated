@@ -5,6 +5,7 @@ import {
   SERVICE_PACK_GROUPS,
 } from '../data/agencyData';
 import { Link, useLocation, useNavigate } from '../router/Router';
+import { trackWhatsAppClick } from '../utils/analytics';
 import { ArrowUpRightIcon } from './Icons';
 import './ServicesSection.css';
 
@@ -147,6 +148,9 @@ export function ServicesSection() {
                           className={`btn ${
                             isDark ? 'btn--primary' : 'btn--dark'
                           }`}
+                          onClick={() =>
+                            trackWhatsAppClick('services_pricing_card')
+                          }
                         >
                           <span>Tap for pricing</span>
                           <ArrowUpRightIcon size={16} />

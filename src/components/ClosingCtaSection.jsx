@@ -1,5 +1,10 @@
 import { AGENCY_PROFILE } from '../data/agencyData';
 import { Link } from '../router/Router';
+import {
+  trackEmailClick,
+  trackPhoneClick,
+  trackWhatsAppClick,
+} from '../utils/analytics';
 import { HeroSphereVisual } from './HeroSphereVisual';
 import { QuickBuildStrip } from './QuickBuildStrip';
 import { SocialLinks } from './SocialLinks';
@@ -33,6 +38,7 @@ export function ClosingCtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--outline-dark"
+              onClick={() => trackWhatsAppClick('closing_cta')}
             >
               <span>WhatsApp 97030 12914</span>
               <ArrowUpRightIcon size={16} />
@@ -49,12 +55,20 @@ export function ClosingCtaSection() {
             <div>
               <span className="closing-cta__label">Call Direct</span>
               <div>
-                <a href="tel:9703012914" className="closing-cta__link">
+                <a
+                  href="tel:9703012914"
+                  className="closing-cta__link"
+                  onClick={() => trackPhoneClick('closing_cta')}
+                >
                   97030 12914
                 </a>
               </div>
               <div>
-                <a href="tel:9182041323" className="closing-cta__link">
+                <a
+                  href="tel:9182041323"
+                  className="closing-cta__link"
+                  onClick={() => trackPhoneClick('closing_cta')}
+                >
                   9182041323
                 </a>
               </div>
@@ -66,6 +80,7 @@ export function ClosingCtaSection() {
                 <a
                   href={`mailto:${AGENCY_PROFILE.contact.email}`}
                   className="closing-cta__link"
+                  onClick={() => trackEmailClick('closing_cta')}
                 >
                   {AGENCY_PROFILE.contact.email}
                 </a>

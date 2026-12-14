@@ -2,6 +2,11 @@ import { AGENCY_PROFILE } from '../data/agencyData';
 import { HeroSphereVisual } from '../components/HeroSphereVisual';
 import { ProjectDiscoveryFlow } from '../components/ProjectDiscoveryFlow';
 import { SocialLinks } from '../components/SocialLinks';
+import {
+  trackEmailClick,
+  trackPhoneClick,
+  trackWhatsAppClick,
+} from '../utils/analytics';
 import { ArrowUpRightIcon } from '../components/Icons';
 import './ContactPage.css';
 
@@ -58,11 +63,19 @@ export function ContactPage() {
               <span className="contact-info-card__label">
                 Tap to Call or WhatsApp
               </span>
-              <a href="tel:9703012914" className="contact-info-card__link">
+              <a
+                href="tel:9703012914"
+                className="contact-info-card__link"
+                onClick={() => trackPhoneClick('contact_sidebar')}
+              >
                 <span>97030 12914</span>
                 <ArrowUpRightIcon size={15} />
               </a>
-              <a href="tel:9182041323" className="contact-info-card__link">
+              <a
+                href="tel:9182041323"
+                className="contact-info-card__link"
+                onClick={() => trackPhoneClick('contact_sidebar')}
+              >
                 <span>9182041323</span>
                 <ArrowUpRightIcon size={15} />
               </a>
@@ -72,6 +85,7 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="btn btn--outline btn--sm"
                 style={{ alignSelf: 'flex-start', marginTop: '0.5rem' }}
+                onClick={() => trackWhatsAppClick('contact_sidebar')}
               >
                 <span>Chat on WhatsApp</span>
                 <ArrowUpRightIcon size={15} />
@@ -83,6 +97,7 @@ export function ContactPage() {
               <a
                 href={`mailto:${AGENCY_PROFILE.contact.email}`}
                 className="contact-info-card__link"
+                onClick={() => trackEmailClick('contact_sidebar')}
               >
                 <span>{AGENCY_PROFILE.contact.email}</span>
                 <ArrowUpRightIcon size={15} />

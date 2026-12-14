@@ -4,6 +4,7 @@ import {
   NAVIGATION_ITEMS,
 } from '../data/agencyData';
 import { Link, useLocation } from '../router/Router';
+import { trackPhoneClick } from '../utils/analytics';
 import { BrandLogo } from './BrandLogo';
 import { SocialLinks } from './SocialLinks';
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from './Icons';
@@ -101,6 +102,7 @@ export function SiteHeader() {
             <a
               href={config.cta.href}
               className={`btn ${ctaBtnClass} btn--sm site-header__desktop-cta`}
+              onClick={() => trackPhoneClick('header_cta')}
             >
               <span>{config.cta.label}</span>
               <ArrowUpRightIcon size={16} />
@@ -176,7 +178,10 @@ export function SiteHeader() {
             href={config.cta.href}
             className={`btn ${ctaBtnClass}`}
             style={{ width: '100%' }}
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              trackPhoneClick('header_mobile_cta');
+              setMobileOpen(false);
+            }}
           >
             <span>{config.cta.label}</span>
             <ArrowUpRightIcon size={16} />

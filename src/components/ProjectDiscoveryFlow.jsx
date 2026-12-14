@@ -1,6 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AGENCY_PROFILE, DISCOVERY_FLOW_CONFIG } from '../data/agencyData';
 import { useLocation } from '../router/Router';
+import {
+  trackEmailClick,
+  trackFormStart,
+  trackGenerateLead,
+  trackPhoneClick,
+  trackWhatsAppClick,
+} from '../utils/analytics';
 import { ArrowUpRightIcon } from './Icons';
 import './ProjectDiscoveryFlow.css';
 
@@ -39,6 +46,14 @@ export function ProjectDiscoveryFlow() {
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [error, setError] = useState('');
   const [sentVia, setSentVia] = useState(null);
+  const hasTrackedStart = useRef(false);
+
+  const ensureFormStart = () => {
+    if (!hasTrackedStart.current) {
+      hasTrackedStart.current = true;
+      trackFormStart('project_discovery_flow');
+    }
+  };
 
   useEffect(() => {
     const incomingBuild = resolveInitialBuild(location.search);
@@ -63,6 +78,7 @@ export function ProjectDiscoveryFlow() {
     DISCOVERY_FLOW_CONFIG.goalOptionsByBuild['not-sure'];
 
   const handleSelectBuild = (buildId) => {
+    ensureFormStart();
     setSelectedBuildId(buildId);
     setSelectedGoal('');
     setSentVia(null);
@@ -71,16 +87,19 @@ export function ProjectDiscoveryFlow() {
   };
 
   const handleSelectGoal = (goal) => {
+    ensureFormStart();
     setSelectedGoal(goal);
     setStep(3);
   };
 
   const handleSelectTimeline = (timelineLabel) => {
+    ensureFormStart();
     setSelectedTimeline(timelineLabel);
     setStep(4);
   };
 
   const handleSelectAddon = (addonLabel) => {
+    ensureFormStart();
     setSelectedAddon(addonLabel);
     setStep(5);
   };
@@ -116,6 +135,8 @@ export function ProjectDiscoveryFlow() {
     const brief = buildBriefSummary();
 
     if (channel === 'whatsapp') {
+      trackGenerateLead('project_discovery_flow', 'whatsapp');
+      trackWhatsAppClick('contact_discovery_flow');
       const waUrl = `https://wa.me/919703012914?text=${encodeURIComponent(
         brief
       )}`;
@@ -124,6 +145,8 @@ export function ProjectDiscoveryFlow() {
       return;
     }
 
+    trackGenerateLead('project_discovery_flow', 'email');
+    trackEmailClick('contact_discovery_flow');
     const subject = encodeURIComponent(
       `Consultation Brief — ${activeBuild ? activeBuild.shortLabel : 'New Project'}`
     );
@@ -415,7 +438,9 @@ export function ProjectDiscoveryFlow() {
                 className="discovery-input"
                 placeholder="e.g., 97030 12914"
                 value={whatsappNumber}
+                onFocus={ensureFormStart}
                 onChange={(e) => {
+                  ensureFormStart();
                   setWhatsappNumber(e.target.value);
                   if (error) setError('');
                 }}
@@ -446,7 +471,11 @@ export function ProjectDiscoveryFlow() {
               <span>{AGENCY_PROFILE.primaryCtaLabel}</span>
               <ArrowUpRightIcon size={17} />
             </button>
-            <a href="tel:9703012914" className="btn btn--outline">
+            <a
+              href="tel:9703012914"
+              className="btn btn--outline"
+              onClick={() => trackPhoneClick('contact_discovery_flow')}
+            >
               <span>Call 97030 12914</span>
             </a>
           </div>
@@ -454,8 +483,21 @@ export function ProjectDiscoveryFlow() {
           {sentVia && (
             <div className="discovery-sent-banner">
               Brief prepared for <strong>{sentVia}</strong>! Prefer a direct
-              call right now? Tap <a href="tel:9703012914">97030 12914</a> or{' '}
-              <a href="tel:9182041323">9182041323</a>.
+              call right now? Tap{' '}
+              <a
+                href="tel:9703012914"
+                onClick={() => trackPhoneClick('contact_discovery_flow')}
+              >
+                97030 12914
+              </a>{' '}
+              or{' '}
+              <a
+                href="tel:9182041323"
+                onClick={() => trackPhoneClick('contact_discovery_flow')}
+              >
+                9182041323
+              </a>
+              .
             </div>
           )}
         </div>

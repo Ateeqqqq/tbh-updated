@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { DISCOVERY_FLOW_CONFIG } from '../data/agencyData';
 import { Link } from '../router/Router';
+import {
+  trackFormStart,
+  trackGenerateLead,
+  trackWhatsAppClick,
+} from '../utils/analytics';
 import { ArrowUpRightIcon } from './Icons';
 import './QuickBuildStrip.css';
 
@@ -16,6 +21,14 @@ export function QuickBuildStrip({ surface = 'light', className = '' }) {
   const [timeline, setTimeline] = useState('');
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
+  const hasTrackedStart = useRef(false);
+
+  const ensureFormStart = () => {
+    if (!hasTrackedStart.current) {
+      hasTrackedStart.current = true;
+      trackFormStart('quick_build_strip');
+    }
+  };
 
   const activeBuild = DISCOVERY_FLOW_CONFIG.buildOptions.find(
     (opt) => opt.id === buildId
@@ -38,6 +51,8 @@ export function QuickBuildStrip({ surface = 'light', className = '' }) {
       return;
     }
     setError('');
+    trackGenerateLead('quick_build_strip', 'whatsapp');
+    trackWhatsAppClick('quick_build_strip');
     const text = [
       'Hi The Buzz Media Team,',
       `Build: ${activeBuild ? activeBuild.title : 'General'}`,
@@ -105,6 +120,7 @@ export function QuickBuildStrip({ surface = 'light', className = '' }) {
               type="button"
               className="quick-build__chip"
               onClick={() => {
+                ensureFormStart();
                 setBuildId(opt.id);
                 setStep(2);
               }}
