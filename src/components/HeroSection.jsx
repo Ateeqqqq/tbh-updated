@@ -9,7 +9,11 @@ import { Link } from '../router/Router';
 import { ArrowUpRightIcon, UserIcon } from './Icons';
 import './HeroSection.css';
 
-const FEATURED_HERO_PROJECTS = ['interior-solutions', 'nexus-document-parser', 'ameerah']
+const FEATURED_HERO_PROJECTS = [
+  'interior-solutions',
+  'nexus-document-parser',
+  'ameerah',
+]
   .map((slug) => CLIENT_PROJECTS.find((p) => p.slug === slug))
   .filter(Boolean);
 
@@ -34,78 +38,92 @@ export function HeroSection() {
   };
 
   return (
-    <section id="home" className="hero-bili">
-      <div className="hero-bili__glow" aria-hidden="true" />
+    <section id="home" className="hero-luxury">
+      <div className="hero-luxury__glow" aria-hidden="true" />
+      <div className="hero-luxury__grain" aria-hidden="true" />
 
-      <div className="container hero-bili__container">
-        <div className="hero-bili__topbar">
-          <span className="hero-bili__eyebrow">
-            <span className="hero-bili__dot" aria-hidden="true" />
-            <span>FOUNDER-LED STUDIO · HYDERABAD &amp; GLOBAL</span>
-          </span>
-          <span className="hero-bili__pill">BUZZ = ATTENTION</span>
-        </div>
+      {/* Center-Right Full-Height Seamless Founder Portrait */}
+      <div className="hero-luxury__portrait-layer">
+        {!cutoutError ? (
+          <img
+            src={FOUNDER_PROFILE.cutoutPhoto}
+            alt={FOUNDER_PROFILE.photoAlt}
+            className="hero-luxury__portrait"
+            loading="eager"
+            onError={() => setCutoutError(true)}
+          />
+        ) : (
+          <div
+            className="hero-luxury__portrait-fallback"
+            aria-label={AGENCY_PROFILE.name}
+          >
+            <UserIcon size={48} />
+            <span>{AGENCY_PROFILE.name}</span>
+          </div>
+        )}
+      </div>
 
-        <div className="hero-bili__stage">
-          {/* Left Column: Bold Tight Display Headline + Concise Copy + CTAs */}
-          <div className="hero-bili__left">
-            <h1 className="hero-bili__title">
+      <div className="container hero-luxury__inner">
+        <div className="hero-luxury__grid">
+          {/* Left Column: Oversized Editorial Typography + Dual Luxury Cards + Pill CTAs */}
+          <div className="hero-luxury__left">
+            <h1 className="hero-luxury__title">
               <span>WE BUILD</span>
-              <span className="hero-bili__title-accent">DIGITAL</span>
+              <span className="hero-luxury__title-orange">DIGITAL</span>
               <span>GROWTH</span>
             </h1>
 
-            <p className="hero-bili__desc">
+            <p className="hero-luxury__desc">
               Practical websites, mobile apps, SEO / AEO / GEO, and creative
-              systems engineered in Hyderabad to turn attention into measurable
-              action.
+              systems engineered in Hyderabad to turn attention into qualified
+              leads across India, the Gulf, and the US.
             </p>
 
-            <div className="hero-bili__actions">
-              <Link to="/contact" className="btn btn--primary">
-                <span>Start a Project</span>
-                <ArrowUpRightIcon size={17} />
+            {/* Dual Luxury Contrast Metric Cards */}
+            <div className="hero-luxury__cards">
+              <div className="hero-metric-card hero-metric-card--white">
+                <span className="hero-metric-card__val">50+</span>
+                <span className="hero-metric-card__lbl">
+                  Projects &amp; Campaigns Delivered
+                </span>
+              </div>
+              <div className="hero-metric-card hero-metric-card--glass">
+                <span className="hero-metric-card__val">98%</span>
+                <span className="hero-metric-card__lbl">
+                  Client Retention &amp; Satisfaction
+                </span>
+              </div>
+            </div>
+
+            {/* Luxury Pill CTAs with Nested Circular Arrow Badges */}
+            <div className="hero-luxury__actions">
+              <Link to="/contact" className="hero-pill-btn hero-pill-btn--white">
+                <span>START A PROJECT</span>
+                <span className="hero-pill-btn__circle hero-pill-btn__circle--orange">
+                  <ArrowUpRightIcon size={15} />
+                </span>
               </Link>
-              <Link to="/work" className="btn btn--outline-dark">
-                <span>Our Work</span>
-                <ArrowUpRightIcon size={16} />
+              <Link to="/work" className="hero-pill-btn hero-pill-btn--glass">
+                <span>OUR WORK</span>
+                <span className="hero-pill-btn__circle hero-pill-btn__circle--white">
+                  <ArrowUpRightIcon size={15} />
+                </span>
               </Link>
             </div>
           </div>
 
-          {/* Center-Right: Floating Background-Less Portrait (BG less.png) */}
-          <div className="hero-bili__portrait-col">
-            {!cutoutError ? (
-              <img
-                src={FOUNDER_PROFILE.cutoutPhoto}
-                alt={FOUNDER_PROFILE.photoAlt}
-                className="hero-bili__portrait"
-                loading="eager"
-                onError={() => setCutoutError(true)}
-              />
-            ) : (
-              <div
-                className="hero-bili__portrait-fallback"
-                aria-label={AGENCY_PROFILE.name}
-              >
-                <UserIcon size={44} />
-                <span>{AGENCY_PROFILE.name}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Right-Side Featured Highlight Card */}
+          {/* Right Column: Floating Featured Work Frosted-Glass Card */}
           {featured && (
             <aside
-              className="hero-featured-card"
+              className="hero-featured-glass"
               aria-label="Featured Client Work"
             >
-              <div className="hero-featured-card__head">
-                <span className="hero-featured-card__tag">FEATURED WORK</span>
-                <div className="hero-featured-card__arrows">
+              <div className="hero-featured-glass__head">
+                <span className="hero-featured-glass__tag">FEATURED WORK</span>
+                <div className="hero-featured-glass__arrows">
                   <button
                     type="button"
-                    className="hero-featured-card__arrow"
+                    className="hero-featured-glass__arrow"
                     aria-label="Previous featured project"
                     onClick={handlePrevFeatured}
                   >
@@ -113,7 +131,7 @@ export function HeroSection() {
                   </button>
                   <button
                     type="button"
-                    className="hero-featured-card__arrow"
+                    className="hero-featured-glass__arrow"
                     aria-label="Next featured project"
                     onClick={handleNextFeatured}
                   >
@@ -122,12 +140,12 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="hero-featured-card__media">
+              <div className="hero-featured-glass__media">
                 {!cardImgError[featured.id] ? (
                   <img
                     src={featured.imageUrl}
                     alt={featured.name}
-                    className="hero-featured-card__img"
+                    className="hero-featured-glass__img"
                     onError={() =>
                       setCardImgError((prev) => ({
                         ...prev,
@@ -136,51 +154,42 @@ export function HeroSection() {
                     }
                   />
                 ) : (
-                  <div className="hero-featured-card__fallback">
+                  <div className="hero-featured-glass__fallback">
                     <span>{featured.name}</span>
                   </div>
                 )}
               </div>
 
-              <div className="hero-featured-card__body">
-                <span className="hero-featured-card__cat">
+              <div className="hero-featured-glass__body">
+                <span className="hero-featured-glass__cat">
                   {featured.categoryLabel}
                 </span>
-                <h2 className="hero-featured-card__title">{featured.name}</h2>
+                <h2 className="hero-featured-glass__title">{featured.name}</h2>
 
-                <div className="hero-featured-card__footer">
-                  <Link
-                    to="/case-studies"
-                    className="hero-featured-card__link"
-                  >
-                    <span>Case Studies</span>
+                <Link
+                  to="/case-studies"
+                  className="hero-featured-glass__cta"
+                >
+                  <span>VIEW CASE STUDY</span>
+                  <span className="hero-pill-btn__circle hero-pill-btn__circle--white">
                     <ArrowUpRightIcon size={14} />
-                  </Link>
-                  <a
-                    href={featured.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hero-featured-card__ext"
-                    aria-label={`Visit ${featured.name}`}
-                  >
-                    <ArrowUpRightIcon size={16} />
-                  </a>
-                </div>
+                  </span>
+                </Link>
               </div>
             </aside>
           )}
         </div>
 
-        {/* Bottom Horizontal Strip Above Section Divider Line */}
-        <div className="hero-bili__bottom-strip" aria-label="Core Capabilities">
+        {/* Bottom Service Ticker / Bar */}
+        <div className="hero-luxury__bottom-bar" aria-label="Core Capabilities">
           {HERO_PILLARS.map((pillar) => (
             <Link
               key={pillar.num}
               to={pillar.to}
-              className="hero-bili__strip-item"
+              className="hero-luxury__strip-item"
             >
-              <span className="hero-bili__strip-num">{pillar.num}</span>
-              <span className="hero-bili__strip-title">{pillar.title}</span>
+              <span className="hero-luxury__strip-num">{pillar.num}</span>
+              <span className="hero-luxury__strip-title">{pillar.title}</span>
             </Link>
           ))}
         </div>

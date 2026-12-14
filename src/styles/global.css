@@ -31,7 +31,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff6a00, #cc5200);
+  background: #ff6a00;
   border-radius: 9999px;
   border: 2px solid #111111;
 }
@@ -89,7 +89,7 @@ h6 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 p {
@@ -225,7 +225,7 @@ p {
   font-weight: 700;
   font-size: 1.14em;
   line-height: 0.92;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--color-deep-orange);
   display: inline-block;
   position: relative;
@@ -255,7 +255,7 @@ p {
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   border: 1px solid transparent;
   transition:
     background-color var(--transition-fast),

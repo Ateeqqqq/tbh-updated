@@ -101,19 +101,23 @@ export function SiteHeader() {
           {config.cta.href ? (
             <a
               href={config.cta.href}
-              className={`btn ${ctaBtnClass} btn--sm site-header__desktop-cta`}
+              className="header-luxury-cta site-header__desktop-cta"
               onClick={() => trackPhoneClick('header_cta')}
             >
               <span>{config.cta.label}</span>
-              <ArrowUpRightIcon size={16} />
+              <span className="header-luxury-cta__circle" aria-hidden="true">
+                <ArrowUpRightIcon size={15} />
+              </span>
             </a>
           ) : (
             <Link
               to={config.cta.to}
-              className={`btn ${ctaBtnClass} btn--sm site-header__desktop-cta`}
+              className="header-luxury-cta site-header__desktop-cta"
             >
               <span>{config.cta.label}</span>
-              <ArrowUpRightIcon size={16} />
+              <span className="header-luxury-cta__circle" aria-hidden="true">
+                <ArrowUpRightIcon size={15} />
+              </span>
             </Link>
           )}
 

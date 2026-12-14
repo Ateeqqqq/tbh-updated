@@ -77,7 +77,7 @@ export const HEADER_CONFIG_BY_ROUTE = {
   '/contact': {
     routeBadge: 'Direct Inquiry',
     navItems: NAVIGATION_ITEMS,
-    cta: { label: 'Call 97030 12914', href: 'tel:9703012914', variant: 'dark' },
+    cta: { label: 'Call +91 97030 12914', href: 'tel:+919703012914', variant: 'dark' },
   },
 };
 
@@ -131,7 +131,7 @@ export const SOCIAL_LINKS = [
     id: 'linkedin',
     label: 'LinkedIn',
     handle: 'LinkedIn',
-    url: 'https://www.linkedin.com/feed/',
+    url: 'https://www.linkedin.com/company/thebuzzzmedia/',
   },
   {
     id: 'facebook',
@@ -163,13 +163,13 @@ export const AGENCY_PROFILE = {
     state: 'Telangana',
     country: 'India',
     addressLine:
-      '3rd Floor, Unit 305, MQ Splendor, Rajendra Nagar Road, near Pillar No. 209, Hyderabad, Telangana 500048, India',
+      'Pillar no 209, MQ SPLENDOR, Unit no: 305, 3rd Floor, Rajendra Nagar Rd, Upperpally, Hyderabad, Telangana 500048',
   },
   contact: {
-    phones: ['97030 12914', '9182041323'],
+    phones: ['+91 97030 12914'],
     email: 'hello.thebuzzmedia@gmail.com',
-    website: 'thebuzzmedia.co.in',
-    websiteUrl: 'https://thebuzzmedia.co.in',
+    website: 'https://www.thebuzzmedia.co.in/',
+    websiteUrl: 'https://www.thebuzzmedia.co.in/',
     instagramHandle: '@thebuzzm',
     instagramUrl: 'https://www.instagram.com/thebuzzm/?hl=en',
   },
@@ -1084,15 +1084,15 @@ export const PROJECT_CATEGORIES = [
  */
 export const CLIENT_PROJECTS = [
   {
-    id: 1,
-    slug: 'interior-solutions',
-    name: 'Interior Solutions',
-    category: 'realestate',
-    categoryLabel: 'Interiors & Construction',
-    domain: 'interiorsolutionsho.com',
-    url: 'https://www.interiorsolutionsho.com/',
+    id: 0,
+    slug: 'sorta',
+    name: 'Sorta',
+    category: 'saas',
+    categoryLabel: 'Platform & Community',
+    domain: 'sorta.club',
+    url: 'https://sorta.club/',
     imageUrl:
-      'https://raw.githubusercontent.com/Ateeqqqq/Int-Sol-and-Const/refs/heads/main/WhatsApp%20Image%202026-12-10%20at%205.32.50%20PM.jpeg',
+      'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/WhatsApp%20Image%202026-12-14%20at%2010.39.41%20PM%20(1).jpeg',
   },
   {
     id: 2,
@@ -1104,6 +1104,17 @@ export const CLIENT_PROJECTS = [
     url: 'https://flippyworld.com/',
     imageUrl:
       'https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia-assets/refs/heads/main/flippy.webp',
+  },
+  {
+    id: 1,
+    slug: 'interior-solutions',
+    name: 'Interior Solutions',
+    category: 'realestate',
+    categoryLabel: 'Interiors & Construction',
+    domain: 'interiorsolutionsho.com',
+    url: 'https://www.interiorsolutionsho.com/',
+    imageUrl:
+      'https://raw.githubusercontent.com/Ateeqqqq/Int-Sol-and-Const/refs/heads/main/WhatsApp%20Image%202026-12-10%20at%205.32.50%20PM.jpeg',
   },
   {
     id: 3,

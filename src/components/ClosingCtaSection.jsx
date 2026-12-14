@@ -40,7 +40,7 @@ export function ClosingCtaSection() {
               className="btn btn--outline-dark"
               onClick={() => trackWhatsAppClick('closing_cta')}
             >
-              <span>WhatsApp 97030 12914</span>
+              <span>WhatsApp +91 97030 12914</span>
               <ArrowUpRightIcon size={16} />
             </a>
           </div>
@@ -56,20 +56,11 @@ export function ClosingCtaSection() {
               <span className="closing-cta__label">Call Direct</span>
               <div>
                 <a
-                  href="tel:9703012914"
+                  href="tel:+919703012914"
                   className="closing-cta__link"
                   onClick={() => trackPhoneClick('closing_cta')}
                 >
-                  97030 12914
-                </a>
-              </div>
-              <div>
-                <a
-                  href="tel:9182041323"
-                  className="closing-cta__link"
-                  onClick={() => trackPhoneClick('closing_cta')}
-                >
-                  9182041323
+                  +91 97030 12914
                 </a>
               </div>
             </div>
@@ -99,7 +90,7 @@ export function ClosingCtaSection() {
 
             <div>
               <span className="closing-cta__label">Hyderabad Studio</span>
-              <span>MQ Splendor, Unit 305, Pillar No. 209</span>
+              <span>{AGENCY_PROFILE.location.addressLine}</span>
             </div>
           </div>
         </div>

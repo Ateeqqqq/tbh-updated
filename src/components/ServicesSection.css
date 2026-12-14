@@ -14,7 +14,7 @@
   margin-top: 0.9rem;
   font-size: var(--text-4xl);
   line-height: 1.04;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   color: var(--color-black);
 }
 
@@ -111,7 +111,7 @@
   font-size: clamp(1.75rem, 3vw, 2.45rem);
   font-weight: 800;
   line-height: 1.06;
-  letter-spacing: -0.028em;
+  letter-spacing: 0;
   color: var(--color-black);
 }
 

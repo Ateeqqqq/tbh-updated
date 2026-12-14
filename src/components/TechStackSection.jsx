@@ -22,11 +22,8 @@ export function TechStackSection() {
       <div className="container">
         <div className="tech-stack__header">
           <div>
-            <span className="eyebrow-tag">Engineering &amp; Platforms</span>
-            <h2 className="tech-stack__title">
-              Technical stack{' '}
-              <span className="serif-accent">in production.</span>
-            </h2>
+            <h2 className="tech-stack__title">Engineering &amp; Platforms</h2>
+            <p className="tech-stack__lead">Technical stack in production</p>
           </div>
 
           <p className="tech-stack__sub">
@@ -66,23 +63,26 @@ export function TechStackSection() {
           key={activeTab}
         >
           {items.map((tool) => (
-            <article key={tool.name} className="tech-square">
-              <TechToolGlyph code={tool.code} />
+            <article key={tool.name} className="tbm-stack-card">
+              <div className="tbm-stack-card__blob" aria-hidden="true" />
+              <div className="tbm-stack-card__bg">
+                <TechToolGlyph code={tool.code} />
 
-              <h3 className="tech-square__title">{tool.name}</h3>
+                <h3 className="tech-square__title">{tool.name}</h3>
 
-              <div
-                className="tech-square__dots"
-                aria-label={`Stack focus level ${tool.dots} of 5`}
-              >
-                {[1, 2, 3, 4, 5].map((dot) => (
-                  <span
-                    key={dot}
-                    className={`tech-square__dot ${
-                      dot <= tool.dots ? 'tech-square__dot--active' : ''
-                    }`}
-                  />
-                ))}
+                <div
+                  className="tech-square__dots"
+                  aria-label={`Stack focus level ${tool.dots} of 5`}
+                >
+                  {[1, 2, 3, 4, 5].map((dot) => (
+                    <span
+                      key={dot}
+                      className={`tech-square__dot ${
+                        dot <= tool.dots ? 'tech-square__dot--active' : ''
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </article>
           ))}

@@ -176,7 +176,7 @@ export function QuickBuildStrip({ surface = 'light', className = '' }) {
             <input
               type="tel"
               className="quick-build__input"
-              placeholder="Your WhatsApp number (e.g. 97030 12914)"
+              placeholder="Your WhatsApp number (e.g. +91 97030 12914)"
               value={phone}
               onChange={(e) => {
                 setPhone(e.target.value);

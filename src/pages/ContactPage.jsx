@@ -1,6 +1,6 @@
 import { AGENCY_PROFILE } from '../data/agencyData';
 import { HeroSphereVisual } from '../components/HeroSphereVisual';
-import { ProjectDiscoveryFlow } from '../components/ProjectDiscoveryFlow';
+import { FiveStepIntakeFlow } from '../components/FiveStepIntakeFlow';
 import { SocialLinks } from '../components/SocialLinks';
 import {
   trackEmailClick,
@@ -13,26 +13,11 @@ import './ContactPage.css';
 export function ContactPage() {
   return (
     <>
-      <div className="page-identity-bar page-identity-bar--dark">
-        <div className="container page-identity-bar__inner">
-          <span className="page-identity-bar__kicker">
-            04 · Direct Consultation &amp; Studio Desk
-          </span>
-          <span className="page-identity-bar__trail">
-            Hyderabad, Telangana 500048 · Interactive Brief
-          </span>
-        </div>
-      </div>
-
       <section className="contact-hero">
         <div className="container contact-hero__grid">
           <div>
-            <span className="eyebrow-tag">
-              Contact The Buzz Media · Hyderabad
-            </span>
             <h1 className="contact-hero__title">
-              {AGENCY_PROFILE.primaryCtaLabel}{' '}
-              <span className="serif-accent">in 30 seconds.</span>
+              {AGENCY_PROFILE.primaryCtaLabel} in 30 seconds
             </h1>
             <p className="contact-hero__sub">
               {AGENCY_PROFILE.tagline} Answer a few quick prompts below so we
@@ -53,30 +38,30 @@ export function ContactPage() {
 
       <section className="contact-main">
         <div className="container contact-main__grid">
-          <ProjectDiscoveryFlow />
+          <FiveStepIntakeFlow surface="dark" title="Start Your Project Brief" />
 
           <aside
             className="contact-info-stack"
             aria-label="Direct Contact Details"
           >
+            <div className="contact-portrait-card">
+              <img
+                src="https://raw.githubusercontent.com/Ateeqqqq/thebuzzmedia/refs/heads/main/BG.jpeg"
+                alt={AGENCY_PROFILE.name}
+                className="contact-portrait-card__img"
+                loading="lazy"
+              />
+            </div>
             <div className="contact-info-card">
               <span className="contact-info-card__label">
                 Tap to Call or WhatsApp
               </span>
               <a
-                href="tel:9703012914"
+                href="tel:+919703012914"
                 className="contact-info-card__link"
                 onClick={() => trackPhoneClick('contact_sidebar')}
               >
-                <span>97030 12914</span>
-                <ArrowUpRightIcon size={15} />
-              </a>
-              <a
-                href="tel:9182041323"
-                className="contact-info-card__link"
-                onClick={() => trackPhoneClick('contact_sidebar')}
-              >
-                <span>9182041323</span>
+                <span>+91 97030 12914</span>
                 <ArrowUpRightIcon size={15} />
               </a>
               <a

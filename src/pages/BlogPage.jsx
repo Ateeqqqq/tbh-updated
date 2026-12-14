@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   AGENCY_PROFILE,
   BLOG_CATEGORIES,
@@ -11,16 +11,6 @@ import './BlogPage.css';
 
 export function BlogPage() {
   const [activeCategory, setActiveCategory] = useState('all');
-  const [activePost, setActivePost] = useState(null);
-
-  useEffect(() => {
-    if (!activePost) return undefined;
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setActivePost(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activePost]);
 
   const visiblePosts =
     activeCategory === 'all'
@@ -82,79 +72,19 @@ export function BlogPage() {
                 <p className="blog-card__excerpt">{post.excerpt}</p>
 
                 <div className="blog-card__footer">
-                  <button
-                    type="button"
+                  <Link
+                    to={`/blog/${post.slug}`}
                     className="btn btn--primary btn--sm"
-                    onClick={() => setActivePost(post)}
                   >
                     <span>Read Article</span>
                     <ArrowUpRightIcon size={15} />
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
         </div>
       </section>
-
-      {activePost && (
-        <div
-          className="blog-modal-backdrop"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setActivePost(null);
-          }}
-        >
-          <article
-            className="blog-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="blog-modal-title"
-          >
-            <div className="blog-modal__top">
-              <div>
-                <span className="blog-card__cat">
-                  {activePost.categoryLabel} · {activePost.readTime}
-                </span>
-                <h2 id="blog-modal-title" className="blog-modal__title">
-                  {activePost.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                className="blog-modal__close"
-                aria-label="Close article"
-                onClick={() => setActivePost(null)}
-              >
-                <CloseIcon size={18} />
-              </button>
-            </div>
-
-            <div className="blog-modal__body">
-              {activePost.sections.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
-
-            <div className="blog-modal__actions">
-              <Link
-                to="/contact"
-                className="btn btn--primary btn--sm"
-                onClick={() => setActivePost(null)}
-              >
-                <span>{AGENCY_PROFILE.primaryCtaLabel}</span>
-                <ArrowUpRightIcon size={15} />
-              </Link>
-              <button
-                type="button"
-                className="btn btn--outline btn--sm"
-                onClick={() => setActivePost(null)}
-              >
-                Close
-              </button>
-            </div>
-          </article>
-        </div>
-      )}
 
       <ClosingCtaSection />
     </>

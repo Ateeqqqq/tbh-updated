@@ -436,7 +436,7 @@ export function ProjectDiscoveryFlow() {
               <input
                 type="tel"
                 className="discovery-input"
-                placeholder="e.g., 97030 12914"
+                placeholder="e.g., +91 97030 12914"
                 value={whatsappNumber}
                 onFocus={ensureFormStart}
                 onChange={(e) => {
@@ -472,11 +472,11 @@ export function ProjectDiscoveryFlow() {
               <ArrowUpRightIcon size={17} />
             </button>
             <a
-              href="tel:9703012914"
+              href="tel:+919703012914"
               className="btn btn--outline"
               onClick={() => trackPhoneClick('contact_discovery_flow')}
             >
-              <span>Call 97030 12914</span>
+              <span>Call +91 97030 12914</span>
             </a>
           </div>
 
@@ -485,17 +485,10 @@ export function ProjectDiscoveryFlow() {
               Brief prepared for <strong>{sentVia}</strong>! Prefer a direct
               call right now? Tap{' '}
               <a
-                href="tel:9703012914"
+                href="tel:+919703012914"
                 onClick={() => trackPhoneClick('contact_discovery_flow')}
               >
-                97030 12914
-              </a>{' '}
-              or{' '}
-              <a
-                href="tel:9182041323"
-                onClick={() => trackPhoneClick('contact_discovery_flow')}
-              >
-                9182041323
+                +91 97030 12914
               </a>
               .
             </div>

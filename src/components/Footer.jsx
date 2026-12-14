@@ -87,21 +87,11 @@ export function Footer() {
             <div className="site-footer__contact-list">
               <div className="site-footer__phones">
                 <a
-                  href="tel:9703012914"
+                  href="tel:+919703012914"
                   className="site-footer__link"
                   onClick={() => trackPhoneClick('footer')}
                 >
-                  97030 12914
-                </a>
-                <span className="site-footer__sep" aria-hidden="true">
-                  /
-                </span>
-                <a
-                  href="tel:9182041323"
-                  className="site-footer__link"
-                  onClick={() => trackPhoneClick('footer')}
-                >
-                  9182041323
+                  +91 97030 12914
                 </a>
               </div>
 

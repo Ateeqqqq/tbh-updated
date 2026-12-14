@@ -42,9 +42,21 @@
 }
 
 .social-links--dark .social-links__item {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: var(--border-on-dark);
+  width: 42px;
+  height: 42px;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.16);
   color: var(--color-white);
+}
+
+.app-shell--light .site-header:not(.site-header--scrolled) .social-links--dark .social-links__item {
+  background-color: #ffffff;
+  border-color: rgba(17, 17, 17, 0.22);
+  color: #111111;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .social-links--dark .social-links__item:hover {
