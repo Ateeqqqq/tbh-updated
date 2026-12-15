@@ -45,9 +45,11 @@
         html body .vdk-webchat-window,
         html body iframe[src*="botpress.host"] {
           width: 320px !important;
+          min-width: 320px !important;
           max-width: 320px !important;
-          height: 380px !important;
-          max-height: 380px !important;
+          height: 360px !important;
+          min-height: 360px !important;
+          max-height: 360px !important;
           top: auto !important;
           bottom: 88px !important;
           right: 24px !important;
@@ -93,8 +95,9 @@
                 if (el.tagName === 'BUTTON' || el.offsetHeight <= 100) return;
                 el.style.setProperty('width', '320px', 'important');
                 el.style.setProperty('max-width', '320px', 'important');
-                el.style.setProperty('height', '380px', 'important');
-                el.style.setProperty('max-height', '380px', 'important');
+                el.style.setProperty('min-height', '0px', 'important');
+                el.style.setProperty('height', '360px', 'important');
+                el.style.setProperty('max-height', '360px', 'important');
                 el.style.setProperty('top', 'auto', 'important');
                 el.style.setProperty('bottom', '88px', 'important');
                 el.style.setProperty('right', '24px', 'important');
