@@ -5,6 +5,60 @@ const STORAGE_KEY = 'tbm_agency_crm_v1';
 const CRM_AUTH_KEY = 'tbm_crm_unlocked';
 const ADMIN_ID = 'admin';
 const ADMIN_PASS = 'buzz2026';
+const LEADS_CSV_URL =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vRnbO5n_cCBffB1H3u10jNK-6_2-znZV8_GkbKpLoHUwLqVALMAq9IHtTSsiCX9e_ImBPWJ-1w6P75g/pub?output=csv';
+
+function parseCsvRows(csvText) {
+  const lines = csvText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length < 2) return [];
+
+  const splitCsvLine = (line) => {
+    const cells = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          current += '"';
+          i += 1;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === ',' && !inQuotes) {
+        cells.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    cells.push(current.trim());
+    return cells;
+  };
+
+  const headers = splitCsvLine(lines[0]).map((h) => h.toLowerCase());
+  const nameIdx = headers.findIndex((h) => h.includes('name'));
+  const contactIdx = headers.findIndex(
+    (h) => h.includes('contact') || h.includes('phone') || h.includes('email')
+  );
+  const messageIdx = headers.findIndex(
+    (h) => h.includes('message') || h.includes('note') || h.includes('brief')
+  );
+
+  return lines.slice(1).map((line, idx) => {
+    const cols = splitCsvLine(line);
+    return {
+      id: `sheet-${idx}`,
+      name: cols[nameIdx >= 0 ? nameIdx : 0] || '',
+      contact: cols[contactIdx >= 0 ? contactIdx : 1] || '',
+      message: cols[messageIdx >= 0 ? messageIdx : 2] || '',
+      source: 'Google Sheet',
+    };
+  });
+}
 
 const INITIAL_CRM_DATA = {
   clients: [
@@ -220,6 +274,28 @@ export function CrmPage() {
   });
 
   const [newNote, setNewNote] = useState({ title: '', body: '' });
+  const [sheetLeads, setSheetLeads] = useState([]);
+  const [leadsLoading, setLeadsLoading] = useState(false);
+  const [newLead, setNewLead] = useState({ name: '', contact: '', message: '' });
+
+  const fetchSheetLeads = () => {
+    setLeadsLoading(true);
+    fetch(LEADS_CSV_URL)
+      .then((res) => res.text())
+      .then((text) => {
+        setSheetLeads(parseCsvRows(text));
+      })
+      .catch(() => {
+        setSheetLeads([]);
+      })
+      .finally(() => {
+        setLeadsLoading(false);
+      });
+  };
+
+  useEffect(() => {
+    fetchSheetLeads();
+  }, []);
 
   useEffect(() => {
     try {
@@ -413,6 +489,7 @@ export function CrmPage() {
         <nav className="crm-nav" aria-label="CRM Modules">
           {[
             { id: 'overview', label: 'Overview' },
+            { id: 'leads', label: 'Leads' },
             { id: 'tasks', label: 'Daily Tasks' },
             { id: 'clients', label: 'Client Pipeline' },
             { id: 'ledger', label: 'Cash Ledger (INR)' },
@@ -478,6 +555,114 @@ export function CrmPage() {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'leads' && (
+          <div className="crm-panel">
+            <div className="crm-panel__head">
+              <h2 className="crm-panel__title">Website &amp; Manual Leads</h2>
+              <button
+                type="button"
+                className="crm-btn"
+                onClick={fetchSheetLeads}
+                disabled={leadsLoading}
+              >
+                {leadsLoading ? 'Refreshing...' : 'Refresh Sheet'}
+              </button>
+            </div>
+
+            <div className="crm-form-row">
+              <input
+                type="text"
+                className="crm-input"
+                placeholder="Name"
+                value={newLead.name}
+                onChange={(e) =>
+                  setNewLead((p) => ({ ...p, name: e.target.value }))
+                }
+              />
+              <input
+                type="text"
+                className="crm-input"
+                placeholder="Contact"
+                value={newLead.contact}
+                onChange={(e) =>
+                  setNewLead((p) => ({ ...p, contact: e.target.value }))
+                }
+              />
+              <input
+                type="text"
+                className="crm-input"
+                placeholder="Message"
+                value={newLead.message}
+                onChange={(e) =>
+                  setNewLead((p) => ({ ...p, message: e.target.value }))
+                }
+              />
+              <button
+                type="button"
+                className="crm-btn crm-btn--primary"
+                onClick={() => {
+                  if (!newLead.name.trim() && !newLead.contact.trim()) return;
+                  setData((prev) => ({
+                    ...prev,
+                    leads: [
+                      {
+                        id: `manual-${Date.now()}`,
+                        ...newLead,
+                        source: 'Manual',
+                      },
+                      ...(prev.leads || []),
+                    ],
+                  }));
+                  setNewLead({ name: '', contact: '', message: '' });
+                }}
+              >
+                Add Lead
+              </button>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table
+                style={{
+                  width: '100%',
+                  borderCollapse: 'collapse',
+                  textAlign: 'left',
+                  fontSize: '0.9rem',
+                }}
+              >
+                <thead>
+                  <tr style={{ color: 'rgba(255,255,255,0.65)' }}>
+                    <th style={{ padding: '0.65rem 0.75rem' }}>Name</th>
+                    <th style={{ padding: '0.65rem 0.75rem' }}>Contact</th>
+                    <th style={{ padding: '0.65rem 0.75rem' }}>Message</th>
+                    <th style={{ padding: '0.65rem 0.75rem' }}>Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...(data.leads || []), ...sheetLeads].map((lead) => (
+                    <tr
+                      key={lead.id}
+                      style={{ backgroundColor: '#0b0b0b' }}
+                    >
+                      <td style={{ padding: '0.75rem' }}>
+                        <strong>{lead.name || '—'}</strong>
+                      </td>
+                      <td style={{ padding: '0.75rem' }} className="crm-mono">
+                        {lead.contact || '—'}
+                      </td>
+                      <td style={{ padding: '0.75rem' }}>
+                        {lead.message || '—'}
+                      </td>
+                      <td style={{ padding: '0.75rem' }} className="crm-mono">
+                        {lead.source || 'Google Sheet'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         )}
