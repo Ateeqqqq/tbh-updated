@@ -135,6 +135,42 @@ p {
   }
 }
 
+/* Force compact Facebook-style Botpress Webchat v2 */
+div[class*="bpWebchat"],
+div[id*="bp-web-widget"],
+iframe[src*="bpcontent.cloud"],
+iframe[src*="botpress.cloud"],
+iframe[title*="Botpress"],
+iframe[title*="The Buzz Assistant"] {
+  width: 320px !important;
+  max-width: 320px !important;
+  height: 440px !important;
+  max-height: 440px !important;
+  border-radius: 14px !important;
+}
+
+/* Keep the floating launcher button normal-sized */
+iframe[src*="bpcontent.cloud"][style*="width: 64px"],
+iframe[src*="bpcontent.cloud"][style*="width: 56px"],
+div[class*="bpFab"] {
+  width: 60px !important;
+  height: 60px !important;
+}
+
+@media (max-width: 480px) {
+  div[class*="bpWebchat"],
+  div[id*="bp-web-widget"],
+  iframe[src*="bpcontent.cloud"],
+  iframe[src*="botpress.cloud"],
+  iframe[title*="Botpress"],
+  iframe[title*="The Buzz Assistant"] {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    height: 70vh !important;
+    max-height: 70vh !important;
+  }
+}
+
 /* Editorial Centered Container */
 .container {
   width: 100%;
