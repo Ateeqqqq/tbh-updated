@@ -38,6 +38,34 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+    <style>
+      @media (min-width: 768px) {
+        .vdk-webchat-window,
+        .vdk-webchat-container iframe,
+        #vdk-edge-webchat iframe,
+        iframe[src*="botpress.host"] {
+          width: 340px !important;
+          max-width: 90vw !important;
+          height: 440px !important;
+          max-height: 70vh !important;
+          bottom: 84px !important;
+          right: 24px !important;
+          border-radius: 14px !important;
+          border: none !important;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .vdk-webchat-window,
+        .vdk-webchat-container iframe,
+        #vdk-edge-webchat iframe,
+        iframe[src*="botpress.host"] {
+          max-width: calc(100vw - 24px) !important;
+          max-height: 75vh !important;
+          border-radius: 14px !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
