@@ -40,19 +40,18 @@
     <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
     <style>
       @media (min-width: 768px) {
+        html body [id*="vdk"] iframe,
+        html body [class*="vdk"] iframe,
         html body .vdk-webchat-window,
-        html body .vdk-webchat-container,
-        html body .vdk-webchat-container iframe,
-        html body #vdk-edge-webchat iframe,
-        html body div[id*="vdk"] iframe,
         html body iframe[src*="botpress.host"] {
           width: 320px !important;
           max-width: 320px !important;
           height: 380px !important;
           max-height: 380px !important;
-          bottom: 84px !important;
-          right: 24px !important;
           top: auto !important;
+          bottom: 88px !important;
+          right: 24px !important;
+          left: auto !important;
           border-radius: 14px !important;
           border: none !important;
         }
@@ -88,16 +87,18 @@
             const enforceCompactWebchat = () => {
               if (window.innerWidth < 768) return;
               const targets = document.querySelectorAll(
-                '.vdk-webchat-window, .vdk-webchat-container iframe, #vdk-edge-webchat iframe, iframe[src*="botpress.host"]'
+                '[id*="vdk"] iframe, [class*="vdk"] iframe, .vdk-webchat-window, iframe[src*="botpress.host"]'
               );
               targets.forEach((el) => {
+                if (el.tagName === 'BUTTON' || el.offsetHeight <= 100) return;
                 el.style.setProperty('width', '320px', 'important');
                 el.style.setProperty('max-width', '320px', 'important');
                 el.style.setProperty('height', '380px', 'important');
                 el.style.setProperty('max-height', '380px', 'important');
-                el.style.setProperty('bottom', '84px', 'important');
-                el.style.setProperty('right', '24px', 'important');
                 el.style.setProperty('top', 'auto', 'important');
+                el.style.setProperty('bottom', '88px', 'important');
+                el.style.setProperty('right', '24px', 'important');
+                el.style.setProperty('left', 'auto', 'important');
                 el.style.setProperty('border-radius', '14px', 'important');
               });
             };
