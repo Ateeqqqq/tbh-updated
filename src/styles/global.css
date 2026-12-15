@@ -102,6 +102,39 @@ p {
   outline-offset: 3px;
 }
 
+/* Botpress Webchat Compact Popup */
+@media (min-width: 481px) {
+  [id*="vdk"] iframe,
+  [class*="vdk"] iframe,
+  .vdk-webchat-window,
+  iframe[src*="botpress.host"] {
+    width: 320px !important;
+    min-width: 320px !important;
+    max-width: 320px !important;
+    height: 440px !important;
+    max-height: 75vh !important;
+    top: auto !important;
+    bottom: 88px !important;
+    right: 24px !important;
+    left: auto !important;
+    border-radius: 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  [id*="vdk"] iframe,
+  [class*="vdk"] iframe,
+  .vdk-webchat-window,
+  iframe[src*="botpress.host"] {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 75vh !important;
+    right: 12px !important;
+    bottom: 76px !important;
+    border-radius: 14px !important;
+  }
+}
+
 /* Editorial Centered Container */
 .container {
   width: 100%;
