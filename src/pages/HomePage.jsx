@@ -1,10 +1,10 @@
 import { HOME_TEASERS } from '../data/agencyData';
 import { Link } from '../router/Router';
 import { HeroSection } from '../components/HeroSection';
-import { PlatformStrip } from '../components/PlatformStrip';
-import { SeoSection } from '../components/SeoSection';
 import { PortfolioCoverflow } from '../components/PortfolioCoverflow';
 import { TechStackSection } from '../components/TechStackSection';
+import { SeoSection } from '../components/SeoSection';
+import { PlatformStrip } from '../components/PlatformStrip';
 import { FiveStepIntakeFlow } from '../components/FiveStepIntakeFlow';
 import { ArrowUpRightIcon } from '../components/Icons';
 import './HomePage.css';
@@ -13,10 +13,10 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
-      <PlatformStrip />
+      <PortfolioCoverflow isPreview={true} />
       <TechStackSection />
       <SeoSection />
-      <PortfolioCoverflow isPreview={true} />
+      <PlatformStrip />
 
       <section className="home-intake-band" aria-label="Start a Project Brief">
         <div className="container">

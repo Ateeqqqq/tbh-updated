@@ -52,6 +52,24 @@
   mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
 }
 
+.hero-luxury__right {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.hero-luxury__portrait-label {
+  padding: 0.4rem 0.85rem;
+  background-color: #141414;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
 .hero-luxury__portrait-fallback {
   width: 280px;
   height: 360px;
@@ -444,6 +462,17 @@
 @media (max-width: 767px) {
   .hero-luxury {
     min-height: auto;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-luxury__portrait-layer {
+    height: 300px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-luxury__portrait-label {
+    bottom: 0.5rem;
+    font-size: 0.72rem;
   }
 
   .hero-luxury__title {
@@ -451,7 +480,12 @@
   }
 
   .hero-luxury__cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .hero-metric-card {
+    padding: 0.9rem 1rem;
   }
 
   .hero-luxury__actions {
@@ -461,6 +495,11 @@
 
   .hero-pill-btn {
     justify-content: space-between;
+  }
+
+  .hero-featured-glass {
+    margin-top: 1.25rem;
+    max-width: 100%;
   }
 
   .hero-luxury__bottom-bar {

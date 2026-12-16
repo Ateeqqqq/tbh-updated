@@ -1,5 +1,4 @@
 import { AGENCY_PROFILE } from '../data/agencyData';
-import { HeroSphereVisual } from '../components/HeroSphereVisual';
 import { FiveStepIntakeFlow } from '../components/FiveStepIntakeFlow';
 import { SocialLinks } from '../components/SocialLinks';
 import {
@@ -27,11 +26,7 @@ export function ContactPage() {
           </div>
 
           <div>
-            <HeroSphereVisual
-              variant="hero"
-              topLabel="WHAT WILL WE BUILD?"
-              bottomLabel="HYD · 500048"
-            />
+            <SocialLinks variant="dark" />
           </div>
         </div>
       </section>

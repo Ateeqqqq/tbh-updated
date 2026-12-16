@@ -38,9 +38,12 @@
   color: #ffffff;
 }
 
-.app-shell--light .site-header:not(.site-header--scrolled) .brand-logo__title,
-.app-shell--light .site-header:not(.site-header--scrolled) .brand-logo__sub {
+.app-shell--light .site-header:not(.site-header--scrolled) .brand-logo__title {
   color: #111111;
+}
+
+.app-shell--light .site-header:not(.site-header--scrolled) .brand-logo__sub {
+  color: #444444;
 }
 
 .site-header--scrolled {

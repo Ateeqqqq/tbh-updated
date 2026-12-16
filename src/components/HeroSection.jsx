@@ -114,8 +114,9 @@ export function HeroSection() {
 
           {/* Right Column: Floating Featured Work Frosted-Glass Card */}
           {featured && (
-            <aside
-              className="hero-featured-glass"
+            <div className="hero-luxury__right">
+              <aside
+                className="hero-featured-glass"
               aria-label="Featured Client Work"
             >
               <div className="hero-featured-glass__head">
@@ -177,6 +178,10 @@ export function HeroSection() {
                 </Link>
               </div>
             </aside>
+            <div className="hero-luxury__portrait-label">
+              Founder @ The Buzz Media
+            </div>
+            </div>
           )}
         </div>
 
