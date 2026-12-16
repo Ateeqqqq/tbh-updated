@@ -45,13 +45,35 @@ export function HeroSection() {
       {/* Center-Right Full-Height Seamless Founder Portrait */}
       <div className="hero-luxury__portrait-layer">
         {!cutoutError ? (
-          <img
-            src={FOUNDER_PROFILE.cutoutPhoto}
-            alt={FOUNDER_PROFILE.photoAlt}
-            className="hero-luxury__portrait"
-            loading="eager"
-            onError={() => setCutoutError(true)}
-          />
+          <>
+            <img
+              src={FOUNDER_PROFILE.cutoutPhoto}
+              alt={FOUNDER_PROFILE.photoAlt}
+              className="hero-luxury__portrait"
+              loading="eager"
+              onError={() => setCutoutError(true)}
+            />
+            <div className="hero-mobile-stage-actions">
+              <Link
+                to="/contact"
+                className="hero-mobile-stage-btn hero-mobile-stage-btn--top-left"
+              >
+                START A PROJECT
+              </Link>
+              <Link
+                to="/work"
+                className="hero-mobile-stage-btn hero-mobile-stage-btn--bottom-left"
+              >
+                OUR WORK
+              </Link>
+              <Link
+                to="/about"
+                className="hero-mobile-stage-btn hero-mobile-stage-btn--bottom-right"
+              >
+                Founder @ The Buzz Media
+              </Link>
+            </div>
+          </>
         ) : (
           <div
             className="hero-luxury__portrait-fallback"

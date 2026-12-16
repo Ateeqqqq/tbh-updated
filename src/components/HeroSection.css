@@ -52,6 +52,10 @@
   mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
 }
 
+.hero-mobile-stage-actions {
+  display: none;
+}
+
 .hero-luxury__right {
   justify-self: end;
   display: flex;
@@ -555,20 +559,49 @@
     font-size: 1.45rem;
   }
 
-  .hero-luxury__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-    padding-right: 3.5rem;
+  .hero-mobile-stage-actions {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
   }
 
-  .hero-pill-btn {
-    padding: 0.55rem 0.9rem;
-    font-size: 0.78rem;
+  .hero-mobile-stage-btn {
+    position: absolute;
+    pointer-events: auto;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
-  .hero-featured-glass {
+  .hero-mobile-stage-btn--top-left {
+    top: 1.25rem;
+    left: 0.5rem;
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  .hero-mobile-stage-btn--bottom-left {
+    bottom: 0.75rem;
+    left: 0.5rem;
+    background-color: #141414;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .hero-mobile-stage-btn--bottom-right {
+    bottom: 0.75rem;
+    right: 0.5rem;
+    background-color: #eaecef;
+    color: #111111;
+  }
+
+  .hero-luxury__actions,
+  .hero-luxury__right {
     display: none;
   }
 
