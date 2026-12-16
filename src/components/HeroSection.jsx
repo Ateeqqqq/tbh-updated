@@ -55,18 +55,6 @@ export function HeroSection() {
             />
             <div className="hero-mobile-stage-actions">
               <Link
-                to="/contact"
-                className="hero-mobile-stage-btn hero-mobile-stage-btn--top-left"
-              >
-                START A PROJECT
-              </Link>
-              <Link
-                to="/work"
-                className="hero-mobile-stage-btn hero-mobile-stage-btn--bottom-left"
-              >
-                OUR WORK
-              </Link>
-              <Link
                 to="/about"
                 className="hero-mobile-stage-btn hero-mobile-stage-btn--bottom-right"
               >

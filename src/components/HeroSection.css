@@ -600,7 +600,19 @@
     color: #111111;
   }
 
-  .hero-luxury__actions,
+  .hero-luxury__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .hero-pill-btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
   .hero-luxury__right {
     display: none;
   }

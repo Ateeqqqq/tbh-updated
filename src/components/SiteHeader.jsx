@@ -156,27 +156,6 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="mobile-drawer__all-routes">
-          <span className="mobile-drawer__routes-label">All Pages</span>
-          <div className="mobile-drawer__routes-grid">
-            {NAVIGATION_ITEMS.map((routeItem) => {
-              const isCurrentRoute = location.pathname === routeItem.to;
-              return (
-                <Link
-                  key={routeItem.id}
-                  to={routeItem.to}
-                  className={`mobile-drawer__route-pill ${
-                    isCurrentRoute ? 'mobile-drawer__route-pill--active' : ''
-                  }`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {routeItem.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
         {config.cta.href ? (
           <a
             href={config.cta.href}
