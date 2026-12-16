@@ -62,6 +62,10 @@ footer {
   max-width: none;
 }
 
+.app-shell:not([data-route='/']) main {
+  padding-top: var(--header-height);
+}
+
 img,
 picture,
 svg {

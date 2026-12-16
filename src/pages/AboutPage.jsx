@@ -49,6 +49,24 @@ const COLLAB_SERVICES = [
   'Something Else',
 ];
 
+const CORE_TEAM = [
+  {
+    name: 'Syed Ateeq Uddin',
+    role: 'Founder & Lead Architect',
+    focus: 'Product strategy, technical architecture, and client growth systems.',
+  },
+  {
+    name: 'Asim Awais',
+    role: 'Full-Stack & Systems Developer',
+    focus: 'Web applications, mobile builds, APIs, and production deployments.',
+  },
+  {
+    name: 'Mariya Fatima',
+    role: 'Creative & Brand Strategist',
+    focus: 'Brand storytelling, campaign direction, and conversion copy.',
+  },
+];
+
 export function AboutPage() {
   const [selectedService, setSelectedService] = useState(COLLAB_SERVICES[0]);
 
@@ -79,6 +97,21 @@ export function AboutPage() {
       </section>
 
       <ProcessSection />
+
+      <section className="about-team" aria-label="Core Team">
+        <div className="container">
+          <h2 className="about-team__title">People Behind The Work</h2>
+          <div className="about-team__grid">
+            {CORE_TEAM.map((member) => (
+              <article key={member.name} className="about-team-card">
+                <h3 className="about-team-card__name">{member.name}</h3>
+                <p className="about-team-card__role">{member.role}</p>
+                <p className="about-team-card__focus">{member.focus}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section
         className="about-collab"

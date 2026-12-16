@@ -17,7 +17,7 @@
 .hero-luxury__glow {
   position: absolute;
   inset: 0;
-  background: #0a0a0a;
+  background-color: #111111;
   pointer-events: none;
 }
 
@@ -60,14 +60,76 @@
   gap: 0.75rem;
 }
 
-.hero-luxury__portrait-label {
-  padding: 0.4rem 0.85rem;
-  background-color: #141414;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+.hero-founder-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  background-color: #eaecef;
+  color: #111111;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 106, 0, 0.35);
+  overflow: hidden;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.hero-founder-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(
+    90px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 106, 0, 0.55),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.hero-founder-btn:hover {
+  background-color: #ff6a00;
   color: #ffffff;
-  white-space: nowrap;
+  border-color: #ff6a00;
+  box-shadow: 0 10px 28px -6px rgba(255, 106, 0, 0.55);
+}
+
+.hero-founder-btn:hover::before {
+  opacity: 1;
+}
+
+.hero-founder-btn__icon {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  overflow: hidden;
+  font-size: 0.72rem;
+  transition:
+    width 200ms ease,
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.hero-founder-btn:hover .hero-founder-btn__icon {
+  width: 12px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hero-founder-btn__text {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-luxury__portrait-fallback {
@@ -498,8 +560,7 @@
   }
 
   .hero-featured-glass {
-    margin-top: 1.25rem;
-    max-width: 100%;
+    display: none;
   }
 
   .hero-luxury__bottom-bar {

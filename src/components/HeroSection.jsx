@@ -178,9 +178,28 @@ export function HeroSection() {
                 </Link>
               </div>
             </aside>
-            <div className="hero-luxury__portrait-label">
-              Founder @ The Buzz Media
-            </div>
+            <Link
+              to="/about"
+              className="hero-founder-btn"
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty(
+                  '--mx',
+                  `${e.clientX - rect.left}px`
+                );
+                e.currentTarget.style.setProperty(
+                  '--my',
+                  `${e.clientY - rect.top}px`
+                );
+              }}
+            >
+              <span className="hero-founder-btn__icon" aria-hidden="true">
+                ▶
+              </span>
+              <span className="hero-founder-btn__text">
+                Founder @ The Buzz Media
+              </span>
+            </Link>
             </div>
           )}
         </div>
