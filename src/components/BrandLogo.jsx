@@ -43,8 +43,18 @@ export function BrandLogo({
 
       {showWordmark && (
         <span className="brand-logo__wordmark">
-          <span className="brand-logo__name">{AGENCY_PROFILE.name}</span>
-          <span className="brand-logo__sub">Hyderabad · Digital Agency</span>
+          <span
+            className="brand-logo__name"
+            style={{ color: surface === 'light' ? '#111111' : '#FFFFFF' }}
+          >
+            {AGENCY_PROFILE.name}
+          </span>
+          <span
+            className="brand-logo__sub"
+            style={{ color: surface === 'light' ? '#333333' : '#A3A3A3' }}
+          >
+            Hyderabad · Digital Agency
+          </span>
         </span>
       )}
     </>

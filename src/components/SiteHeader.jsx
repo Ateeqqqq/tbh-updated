@@ -18,14 +18,24 @@ function isNavItemActive(itemTo, currentLocation) {
     : '';
 
   if (rawHash) {
-    return (
+    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
+  return (
       currentLocation.pathname === itemPath &&
       currentLocation.hash === `#${rawHash}`
     );
   }
 
   if (itemQuery) {
-    return (
+    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
+  return (
       currentLocation.pathname === itemPath && fullCurrentQuery === itemQuery
     );
   }
@@ -55,30 +65,55 @@ export function SiteHeader() {
       if (event.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
+  return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
+  return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const ctaBtnClass =
     config.cta.variant === 'dark' ? 'btn--outline-dark' : 'btn--primary';
 
+  const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
   return (
     <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
       <div className="site-header__inner">
         <div className="site-header__brand-group">
-          <BrandLogo variant="transparent" size="lg" surface="dark" to="/" />
+          <BrandLogo
+            variant="transparent"
+            size="lg"
+            surface={isLightAtRest ? 'light' : 'dark'}
+            to="/"
+          />
         </div>
 
         <nav className="site-nav" aria-label="Page Navigation">
           {config.navItems.map((item) => {
             const active = isNavItemActive(item.to, location);
-            return (
+            const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
+  return (
               <Link
                 key={item.id}
                 to={item.to}
@@ -95,7 +130,7 @@ export function SiteHeader() {
 
         <div className="site-header__actions">
           <div className="site-header__socials">
-            <SocialLinks surface="dark" />
+            <SocialLinks surface={isLightAtRest ? 'light' : 'dark'} />
           </div>
 
           {config.cta.href ? (
@@ -137,7 +172,12 @@ export function SiteHeader() {
         <nav className="mobile-drawer__links" aria-label="Page Contextual Navigation">
           {config.navItems.map((item) => {
             const active = isNavItemActive(item.to, location);
-            return (
+            const isLightPage = ['/about', '/services', '/work', '/blog'].some(
+    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  );
+  const isLightAtRest = !scrolled && isLightPage;
+
+  return (
               <Link
                 key={item.id}
                 to={item.to}
