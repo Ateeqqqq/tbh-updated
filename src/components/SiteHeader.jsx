@@ -18,8 +18,15 @@ function isNavItemActive(itemTo, currentLocation) {
     : '';
 
   if (rawHash) {
-    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+    const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
@@ -30,8 +37,15 @@ function isNavItemActive(itemTo, currentLocation) {
   }
 
   if (itemQuery) {
-    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+    const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
@@ -65,8 +79,15 @@ export function SiteHeader() {
       if (event.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+    const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
@@ -77,8 +98,15 @@ export function SiteHeader() {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+    const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
@@ -88,8 +116,15 @@ export function SiteHeader() {
   const ctaBtnClass =
     config.cta.variant === 'dark' ? 'btn--outline-dark' : 'btn--primary';
 
-  const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+  const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
@@ -108,8 +143,15 @@ export function SiteHeader() {
         <nav className="site-nav" aria-label="Page Navigation">
           {config.navItems.map((item) => {
             const active = isNavItemActive(item.to, location);
-            const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+            const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
@@ -172,8 +214,15 @@ export function SiteHeader() {
         <nav className="mobile-drawer__links" aria-label="Page Contextual Navigation">
           {config.navItems.map((item) => {
             const active = isNavItemActive(item.to, location);
-            const isLightPage = ['/about', '/services', '/work', '/blog'].some(
-    (p) => location.pathname === p || location.pathname.startsWith('/blog/')
+            const isLightPage = [
+    '/about',
+    '/services',
+    '/work',
+    '/case-studies',
+    '/blog',
+    '/contact',
+  ].some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
   const isLightAtRest = !scrolled && isLightPage;
 
