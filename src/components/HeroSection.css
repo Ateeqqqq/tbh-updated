@@ -524,39 +524,48 @@
 @media (max-width: 767px) {
   .hero-luxury {
     min-height: auto;
-    padding-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    overflow-x: hidden;
   }
 
   .hero-luxury__portrait-layer {
-    height: 300px;
-    margin-bottom: 0.75rem;
-  }
-
-  .hero-luxury__portrait-label {
-    bottom: 0.5rem;
-    font-size: 0.72rem;
+    height: 320px;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
   }
 
   .hero-luxury__title {
-    font-size: clamp(2.35rem, 11vw, 3.25rem);
+    font-size: clamp(2.25rem, 10.5vw, 3.1rem);
   }
 
   .hero-luxury__cards {
+    position: relative;
+    z-index: 25;
+    margin-top: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .hero-metric-card {
-    padding: 0.9rem 1rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 14px;
+  }
+
+  .hero-metric-card__val {
+    font-size: 1.45rem;
   }
 
   .hero-luxury__actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding-right: 3.5rem;
   }
 
   .hero-pill-btn {
-    justify-content: space-between;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.78rem;
   }
 
   .hero-featured-glass {
